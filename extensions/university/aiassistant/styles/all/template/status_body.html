@@ -1,0 +1,22 @@
+{% INCLUDE 'overall_header.html' %}
+
+<div class="panel">
+    <div class="inner">
+        <h2>{{ lang('UNIVERSITY_AIASSISTANT_HEADING') }}</h2>
+        <p>{{ lang('UNIVERSITY_AIASSISTANT_DESCRIPTION') }}</p>
+        <dl class="details">
+            <dt>{{ lang('UNIVERSITY_AIASSISTANT_STATUS_LABEL') }}:</dt>
+            <dd>
+                {% if U_AIASSISTANT_REACHABLE %}
+                    <strong>{{ lang('UNIVERSITY_AIASSISTANT_ONLINE') }}</strong> ({{ U_AIASSISTANT_STATUS }})
+                {% else %}
+                    <strong>{{ lang('UNIVERSITY_AIASSISTANT_OFFLINE') }}</strong> ({{ U_AIASSISTANT_STATUS }})
+                {% endif %}
+            </dd>
+            <dt>{{ lang('UNIVERSITY_AIASSISTANT_PROVIDER_LABEL') }}:</dt>
+            <dd><code>{{ U_AIASSISTANT_PROVIDER }}</code></dd>
+        </dl>
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}

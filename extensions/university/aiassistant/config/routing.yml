@@ -1,0 +1,3 @@
+university_aiassistant_status:
+    path: /aiassistant/status
+    defaults: { _controller: university.aiassistant.controller.status:handle }

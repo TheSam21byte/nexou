@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NexoU Community Seed Format",
+  "description": "Formato declarativo, reproducible e idempotente para categorías, subforos, grupos y campos de perfil iniciales (E3).",
+  "type": "object",
+  "required": ["schema_version", "categories", "groups", "profile_fields"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "description", "forums"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "description": { "type": "string", "maxLength": 500 },
+          "forums": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["slug", "name", "description"],
+              "additionalProperties": false,
+              "properties": {
+                "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+                "description": { "type": "string", "maxLength": 500 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "role_template"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "role_template": { "type": "string", "minLength": 1, "maxLength": 80 }
+        }
+      }
+    },
+    "profile_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "type", "required"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "type": { "type": "string", "enum": ["string", "dropdown", "int", "bool"] },
+          "required": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

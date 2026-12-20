@@ -1,0 +1,16 @@
+services:
+    university.aiassistant.ai_client:
+        class: university\aiassistant\service\ai_client
+
+    university.aiassistant.controller.status:
+        class: university\aiassistant\controller\status_controller
+        arguments:
+            - '@controller.helper'
+            - '@template'
+            - '@language'
+            - '@university.aiassistant.ai_client'
+
+    university.aiassistant.listener:
+        class: university\aiassistant\event\main_listener
+        tags:
+            - { name: event.listener }

@@ -1,0 +1,94 @@
+name: NexoU CI — Validación Fase 0
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  compose-validate:
+    name: Validar Docker Compose (dev y prod)
+    runs-on: ubuntu-24.04
+    env:
+      COMPOSE_PROJECT_NAME: nexou_ci
+      APP_NAME: NexoU
+      APP_URL: http://localhost:8080
+      HTTP_PORT: "8080"
+      PHPBB_VERSION: "3.3.20"
+      PHPBB_SHA256: "1121db76343d67749aa12091fdcf75089f5b0b99ab85c5968e70bc5d59d2e297"
+      PHPBB_ALLOW_INSTALL: "false"
+      DB_NAME: nexou_ci
+      DB_USER: nexou_ci_user
+      DB_PASSWORD: ci_dummy_db_password
+      DB_ROOT_PASSWORD: ci_dummy_root_password
+      AI_PROVIDER: mock
+      AI_INTERNAL_TOKEN: ci_dummy_internal_token_min_32_characters
+      AI_SERVICE_URL: http://ai:8000
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar compose.yaml
+        run: docker compose config --quiet
+      - name: Validar compose.yaml + compose.prod.yaml
+        run: docker compose -f compose.yaml -f compose.prod.yaml config --quiet
+
+  ai-lint-and-test:
+    name: FastAPI lint (ruff) y tests (pytest mock)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias fijadas
+        working-directory: ai
+        run: pip install -r requirements-dev.txt
+      - name: Lint con ruff
+        working-directory: ai
+        run: ruff check app tests
+      - name: Tests unitarios y de contrato (sin llamadas externas)
+        working-directory: ai
+        run: pytest -v
+
+  php-and-json-validate:
+    name: Sintaxis PHP y validación JSON de extensiones/seed
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar sintaxis PHP 8.3 en extensiones e infraestructura
+        run: |
+          docker run --rm -v "${PWD}:/work" -w /work php:8.3.19-cli-bookworm sh -c '
+            set -e
+            find extensions infrastructure/phpbb -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+          '
+      - name: Validar archivos JSON (composer.json y community/seed)
+        run: |
+          python3 -c '
+          import glob, json
+          files = glob.glob("extensions/**/composer.json", recursive=True) + glob.glob("community/seed/*.json")
+          for path in files:
+              with open(path, encoding="utf-8") as fh:
+                  json.load(fh)
+              print(f"JSON OK: {path}")
+          '
+
+  docker-build-check:
+    name: Construcción de imágenes Docker (ai y phpbb)
+    runs-on: ubuntu-24.04
+    needs: [compose-validate, ai-lint-and-test, php-and-json-validate]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build imagen ai
+        run: docker build -f ai/Dockerfile ai
+      - name: Build imagen phpbb (con verificación SHA-256 oficial)
+        run: docker build -f infrastructure/phpbb/Dockerfile .
+
+  # Nota de gobernanza sobre control de ámbito por PR:
+  # Para activar un check de rutas por autor, E1 deberá configurar una tabla explícita
+  # de identidades reales de GitHub (variables/archivo protegido por CODEOWNERS) y
+  # exigir este job como Required Status Check en Branch Protection de `main` y `develop`.
+  # Sin Branch Protection ni protección del archivo `.github/workflows/ci.yml`,
+  # un check de ámbito por sí solo NO constituye un límite de seguridad efectivo.

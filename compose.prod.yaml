@@ -1,0 +1,58 @@
+# ==============================================================================
+# Override de producción para NexoU
+# Uso:
+#   docker compose -f compose.yaml -f compose.prod.yaml config
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+#
+# Características:
+# - Sin bind mounts de código (las imágenes son inmutables).
+# - Sin puertos públicos para db ni ai (solo red interna nexou_internal).
+# - phpBB expuesto únicamente en loopback (127.0.0.1:${HTTP_PORT}) detrás del Nginx del host.
+# - Instalador /install deshabilitado por defecto (PHPBB_ALLOW_INSTALL=false).
+# ==============================================================================
+
+services:
+  db:
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  ai:
+    restart: always
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  phpbb:
+    restart: always
+    environment:
+      PHPBB_ALLOW_INSTALL: "false"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 768M

@@ -1,0 +1,100 @@
+name: ${COMPOSE_PROJECT_NAME:-nexou_dev}
+
+services:
+  db:
+    image: mariadb:11.4.5-noble
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:?DB_NAME es requerido en .env}
+      MARIADB_USER: ${DB_USER:?DB_USER es requerido en .env}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD es requerido en .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD es requerido en .env}
+      TZ: America/Lima
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - nexou_internal
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  ai:
+    build:
+      context: ./ai
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_NAME: ${APP_NAME:-NexoU}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?AI_INTERNAL_TOKEN es requerido en .env}
+      AI_REQUEST_TIMEOUT_SECONDS: ${AI_REQUEST_TIMEOUT_SECONDS:-15}
+      AI_MAX_INPUT_CHARS: ${AI_MAX_INPUT_CHARS:-4000}
+      AI_LOG_LEVEL: ${AI_LOG_LEVEL:-INFO}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash-lite}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:1.7b}
+    networks:
+      - nexou_internal
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  phpbb:
+    build:
+      context: .
+      dockerfile: infrastructure/phpbb/Dockerfile
+      args:
+        PHPBB_VERSION: ${PHPBB_VERSION:-3.3.20}
+        PHPBB_SHA256: ${PHPBB_SHA256:-1121db76343d67749aa12091fdcf75089f5b0b99ab85c5968e70bc5d59d2e297}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: ${APP_NAME:-NexoU}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      PHPBB_ALLOW_INSTALL: ${PHPBB_ALLOW_INSTALL:-false}
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai:8000}
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?AI_INTERNAL_TOKEN es requerido en .env}
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:80"
+    volumes:
+      - phpbb_config:/var/www/phpbb-config
+      - phpbb_files:/var/www/html/files
+      - phpbb_images:/var/www/html/images
+      - phpbb_store:/var/www/html/store
+    networks:
+      - nexou_internal
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/_healthz"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  nexou_internal:
+    driver: bridge
+
+volumes:
+  db_data:
+  phpbb_config:
+  phpbb_files:
+  phpbb_images:
+  phpbb_store:

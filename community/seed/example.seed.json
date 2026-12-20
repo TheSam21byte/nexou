@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "categories": [
+    {
+      "slug": "ejemplo-categoria",
+      "name": "Categoría de ejemplo (reemplazar por E3)",
+      "description": "Plantilla declarativa vacía de contenido real para validar el esquema de seed.",
+      "forums": [
+        {
+          "slug": "ejemplo-subforo",
+          "name": "Subforo de ejemplo",
+          "description": "Ejemplo de definición idempotente por slug."
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "slug": "ejemplo-grupo",
+      "name": "Grupo de ejemplo",
+      "role_template": "ROLE_USER_STANDARD"
+    }
+  ],
+  "profile_fields": [
+    {
+      "key": "university_name",
+      "label": "Universidad (opcional)",
+      "type": "string",
+      "required": false
+    }
+  ]
+}
