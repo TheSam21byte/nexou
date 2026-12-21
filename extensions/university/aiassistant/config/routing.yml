@@ -1,3 +1,21 @@
 university_aiassistant_status:
     path: /aiassistant/status
     defaults: { _controller: university.aiassistant.controller.status:handle }
+
+university_aiassistant_chat:
+    path: /aiassistant/chat
+    defaults: { _controller: university.aiassistant.controller.chat:handle }
+
+university_aiassistant_summarize:
+    path: /aiassistant/summarize/{topic_id}
+    defaults: { _controller: university.aiassistant.controller.topic:summarize }
+    methods: [POST]
+    requirements:
+        topic_id: \d+
+
+university_aiassistant_suggest:
+    path: /aiassistant/suggest/{topic_id}
+    defaults: { _controller: university.aiassistant.controller.topic:suggest }
+    methods: [POST]
+    requirements:
+        topic_id: \d+

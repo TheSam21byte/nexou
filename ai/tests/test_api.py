@@ -196,24 +196,47 @@ def test_authentication_failures(default_settings: Settings) -> None:
 
 
 def test_provider_not_implemented_returns_501() -> None:
-    for provider_name in ("gemini", "ollama"):
-        settings = Settings(
-            AI_PROVIDER=provider_name,
-            AI_INTERNAL_TOKEN="test-token-123",
-        )
-        client = build_client(settings)
+    settings = Settings(
+        AI_PROVIDER="ollama",
+        AI_INTERNAL_TOKEN="test-token-123",
+    )
+    client = build_client(settings)
 
-        ready = client.get("/health/ready")
-        assert ready.status_code == 503
-        assert ready.json()["provider_implemented"] is False
+    ready = client.get("/health/ready")
+    assert ready.status_code == 503
+    assert ready.json()["provider_implemented"] is False
 
-        resp = client.post(
-            "/api/v1/chat",
-            headers={"X-Internal-Token": "test-token-123"},
-            json={"message": "Hola", "context": []},
-        )
-        assert resp.status_code == 501
-        assert resp.json()["detail"]["code"] == "PROVIDER_NOT_IMPLEMENTED"
+    resp = client.post(
+        "/api/v1/chat",
+        headers={"X-Internal-Token": "test-token-123"},
+        json={"message": "Hola", "context": []},
+    )
+    assert resp.status_code == 501
+    assert resp.json()["detail"]["code"] == "PROVIDER_NOT_IMPLEMENTED"
+
+
+def test_gemini_without_api_key_returns_503() -> None:
+    settings = Settings(
+        AI_PROVIDER="gemini",
+        AI_INTERNAL_TOKEN="test-token-123",
+        GEMINI_API_KEY="",
+    )
+    client = build_client(settings)
+
+    ready = client.get("/health/ready")
+    assert ready.status_code == 503
+    body = ready.json()
+    assert body["provider"] == "gemini"
+    assert body["provider_implemented"] is True
+    assert body["status"] == "not_ready"
+
+    resp = client.post(
+        "/api/v1/chat",
+        headers={"X-Internal-Token": "test-token-123"},
+        json={"message": "Hola", "context": []},
+    )
+    assert resp.status_code == 503
+    assert resp.json()["detail"]["code"] == "PROVIDER_NOT_CONFIGURED"
 
 
 def test_provider_error_returns_502(default_settings: Settings) -> None:

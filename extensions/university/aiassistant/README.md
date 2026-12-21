@@ -4,23 +4,21 @@
 **Rutas autorizadas:** `extensions/university/aiassistant/`  
 **Dependencia pública:** Contrato HTTP de FastAPI en [docs/contracts/ai-api.md](../../../docs/contracts/ai-api.md)
 
-## Propósito (Fase 0)
-Demostrar la arquitectura estándar de extensión phpBB 3.3 (controlador, servicio, listener de evento, idiomas `en`/`es` y vista Twig exclusiva) con consulta aislada a `GET http://ai:8000/health`.
+## Funcionalidades implementadas (Fase 1)
+1. **Asistente universitario IA (`/app.php/aiassistant/chat`):** vista dedicada para usuarios autenticados con permiso `u_university_aiassistant_use`, protección CSRF, límite de consumo por hora y aviso de procesamiento externo.
+2. **Resumen de hilos (`POST /app.php/aiassistant/summarize/{topic_id}`):** botón inyectado mediante evento Twig nativo (`viewtopic_topic_tools_after`) que verifica `f_read`, lee únicamente publicaciones aprobadas, aplica caché por `(topic_id, topic_last_post_id)` y muestra resumen + puntos clave.
+3. **Sugerencia de borrador de respuesta (`POST /app.php/aiassistant/suggest/{topic_id}`):** panel en el editor de respuesta (`posting_editor_message_after`) con selector de tono y objetivo opcional; genera un borrador editable que el usuario inserta manualmente (**nunca se publica automáticamente**).
+4. **Diagnóstico (`/app.php/aiassistant/status`):** consulta `/health` sin consumir cuota.
 
-- Ruta publicada en Fase 0: `/app.php/aiassistant/status` (o `/aiassistant/status` con `mod_rewrite`).
-- Si el servicio `ai` está detenido, la vista responde controladamente sin afectar el resto del foro.
-- No inserta botones ni widgets de chat completos en el tema compartido en esta fase.
+## Seguridad y aislamiento
+- Solo usuarios registrados con permiso `u_university_aiassistant_use` pueden consumir IA (los invitados no consumen cuota).
+- Rate limiting por usuario configurable (`university_aiassistant_rate_limit_per_hour`, por defecto `20/hora`).
+- Si el servicio `ai` o Gemini no están disponibles, la extensión muestra un mensaje controlado y el foro continúa operando normalmente.
+- Todos los estilos y scripts viven exclusivamente en `extensions/university/aiassistant/styles/all/` sin modificar `prosilver` ni `university_theme`.
 
-## Desarrollo
-1. Edita únicamente archivos dentro de `extensions/university/aiassistant/`.
-2. Reconstruye la imagen `phpbb` (`docker compose up -d --build phpbb`).
-3. Activa o desactiva la extensión desde ACP (`Personalizar > Administrar extensiones`) o vía CLI:
-   ```bash
-   docker compose exec phpbb php bin/phpbbcli.php extension:enable university/aiassistant
-   docker compose exec phpbb php bin/phpbbcli.php extension:disable university/aiassistant
-   ```
-
-## Criterios de aceptación
-- Se activa y desactiva sin errores en phpBB 3.3.20.
-- `GET /app.php/aiassistant/status` devuelve HTTP 200 tanto con `ai` activo como detenido.
-- Respeta prefijos únicos (`university.aiassistant.*`, `UNIVERSITY_AIASSISTANT_*`).
+## Desarrollo y activación
+```bash
+docker compose up -d --build phpbb
+docker compose exec -u www-data phpbb php bin/phpbbcli.php extension:enable university/aiassistant
+docker compose exec -u www-data phpbb php bin/phpbbcli.php cache:purge
+```

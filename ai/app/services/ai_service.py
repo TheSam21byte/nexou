@@ -8,6 +8,7 @@ from app.core.errors import (
     ProviderExecutionError,
     ProviderTimeoutError,
 )
+from app.core.guardrails import evaluate_chat_guardrail
 from app.domain.schemas import (
     ChatRequest,
     ChatResponse,
@@ -52,6 +53,16 @@ class AIService:
             len(item.title) + len(item.content) for item in payload.context
         )
         self._enforce_input_limit(total_chars)
+
+        refusal = evaluate_chat_guardrail(payload.message, locale=payload.locale)
+        if refusal is not None:
+            return ChatResponse(
+                answer=refusal,
+                provider=self._provider.name,
+                sources=[],
+                request_id=str(uuid.uuid4()),
+                auto_publish=False,
+            )
 
         answer = await self._run_with_timeout(self._provider.chat(payload))
         sources = [

@@ -1,0 +1,38 @@
+{% if S_AIASSISTANT_SHOW_SUGGEST %}
+<div class="panel nexou-ai-suggest-box" id="nexou-ai-suggest-box">
+    <div class="inner">
+        <h3>{{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_HEADING') }}</h3>
+        <p class="nexou-ai-notice">{{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_NOTICE') }}</p>
+        <div class="nexou-ai-suggest-controls">
+            <label for="nexou-ai-suggest-tone"><strong>{{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_TONE_LABEL') }}:</strong></label>
+            <select id="nexou-ai-suggest-tone">
+                <option value="helpful">{{ lang('UNIVERSITY_AIASSISTANT_TONE_HELPFUL') }}</option>
+                <option value="academic">{{ lang('UNIVERSITY_AIASSISTANT_TONE_ACADEMIC') }}</option>
+                <option value="concise">{{ lang('UNIVERSITY_AIASSISTANT_TONE_CONCISE') }}</option>
+            </select>
+            <label for="nexou-ai-suggest-goal"><strong>{{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_GOAL_LABEL') }}:</strong></label>
+            <input
+                type="text"
+                id="nexou-ai-suggest-goal"
+                class="inputbox"
+                maxlength="400"
+                placeholder="{{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_GOAL_PLACEHOLDER') }}"
+            />
+            <button
+                type="button"
+                class="button nexou-ai-btn"
+                id="nexou-ai-suggest-btn"
+                data-endpoint="{{ U_AIASSISTANT_SUGGEST }}"
+                data-creation-time="{{ AIASSISTANT_CREATION_TIME }}"
+                data-form-token="{{ AIASSISTANT_FORM_TOKEN }}"
+                data-label-default="{{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_BTN') }}"
+                data-label-loading="{{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_LOADING') }}"
+                data-insert-label="{{ lang('UNIVERSITY_AIASSISTANT_INSERT_BTN') }}"
+            >
+                {{ lang('UNIVERSITY_AIASSISTANT_SUGGEST_BTN') }}
+            </button>
+        </div>
+        <div id="nexou-ai-suggest-output" class="nexou-ai-result" hidden aria-live="polite"></div>
+    </div>
+</div>
+{% endif %}

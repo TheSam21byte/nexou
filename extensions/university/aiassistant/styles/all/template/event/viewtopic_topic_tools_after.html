@@ -1,0 +1,20 @@
+{% if S_AIASSISTANT_SHOW_SUMMARIZE %}
+<div class="nexou-ai-topic-bar">
+    <button
+        type="button"
+        class="button nexou-ai-btn"
+        id="nexou-ai-summarize-btn"
+        data-endpoint="{{ U_AIASSISTANT_SUMMARIZE }}"
+        data-creation-time="{{ AIASSISTANT_CREATION_TIME }}"
+        data-form-token="{{ AIASSISTANT_FORM_TOKEN }}"
+        data-label-default="{{ lang('UNIVERSITY_AIASSISTANT_SUMMARIZE_BTN') }}"
+        data-label-loading="{{ lang('UNIVERSITY_AIASSISTANT_SUMMARIZE_LOADING') }}"
+        data-heading="{{ lang('UNIVERSITY_AIASSISTANT_SUMMARIZE_HEADING') }}"
+        data-keypoints-label="{{ lang('UNIVERSITY_AIASSISTANT_SUMMARIZE_KEY_POINTS') }}"
+        data-cached-label="{{ lang('UNIVERSITY_AIASSISTANT_SUMMARIZE_CACHED') }}"
+    >
+        <span>{{ lang('UNIVERSITY_AIASSISTANT_SUMMARIZE_BTN') }}</span>
+    </button>
+    <div id="nexou-ai-summary-output" class="nexou-ai-result" hidden aria-live="polite"></div>
+</div>
+{% endif %}
