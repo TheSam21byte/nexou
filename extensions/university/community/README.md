@@ -1,24 +1,25 @@
 # Extensión `university/community`
 
-**Responsable:** E3  
-**Rutas autorizadas:** `extensions/university/community/`, `community/seed/`, `community/policies/`  
-**Dependencia pública:** APIs y eventos nativos de phpBB 3.3 (no importar clases internas de `university/aiassistant` ni `university/wiki`).
+Extensión base de NexoU para phpBB 3.3. Se activa desde **ACP → Personalizar → Administrar extensiones** o con `php bin/phpbbcli.php extension:enable university/community`. Comprueba phpBB 3.3 o superior al habilitarse.
 
-## Estado en Fase 0
-Este directorio contiene únicamente un **esqueleto mínimo activable y desactivable** (`composer.json` + `ext.php`) para validar el ciclo de vida de extensiones en phpBB. **No incluye lógica de dominio ni tablas funcionales.**
+## Alcance actual
 
-## Convenciones obligatorias para E3
-- Usar el namespace `university\community\...`.
-- Prefijar servicios (`university.community.*`), rutas (`university_community_*`), permisos (`u_university_community_*` / `m_university_community_*`) y claves de idioma (`UNIVERSITY_COMMUNITY_*`).
-- Utilizar campos de perfil personalizados nativos de phpBB o migraciones propias de la extensión; **nunca** alterar tablas del núcleo directamente.
-- Mantener los datos iniciales reproducibles en `community/seed/` y las reglas de convivencia/ACL en `community/policies/`.
+La extensión es deliberadamente delgada y no crea tablas, perfiles, grupos ni ACL por sí sola. Foros, temas, grupos, campos personalizados y permisos se administran con las funciones nativas de phpBB. Su configuración inicial versionada y la guía paso a paso están en [`community/seed/`](../../../community/seed/README.md) y [`community/policies/`](../../../community/policies/README.md). No hay importador automático: `nexou.seed.json` es un manifiesto de configuración para aplicar en ACP.
 
-## Flujo de desarrollo
-1. Crear rama `feature/community-<tarea>` desde `develop`.
-2. Desarrollar controladores, servicios, eventos y migraciones dentro de `extensions/university/community/`.
-3. Reconstruir tu entorno local aislado (`docker compose up -d --build phpbb`) y validar activación/desactivación y purga de datos.
+Al mantener el esquema de datos de la comunidad en mecanismos nativos, la extensión no duplica contenido del foro ni modifica tablas del núcleo. Los campos personalizados se crean desde el ACP y los almacena phpBB. Cualquier automatización futura deberá usar APIs/migraciones oficiales, declarar servicios propios con prefijo `university.community.*` y conservar reversibilidad.
 
-## Criterios de aceptación (Fase funcional de E3)
-- Categorías y subforos reproducibles mediante procedimiento idempotente.
-- Perfiles universitarios opcionales y permisos (ACL) validados con usuarios de prueba.
-- Extensión activable, desactivable y con migraciones reversibles sin tocar el núcleo.
+## Requisitos y límites
+
+- phpBB 3.3.x y PHP compatible con la instalación.
+- No modifica núcleo, `prosilver`, el tema hijo ni extensiones `aiassistant` y `wiki`.
+- No define eventos de plantilla ni retira eventos existentes.
+- No introduce tablas propias, rutas públicas, dependencias con otras extensiones ni cambios de lógica de negocio.
+
+## Activación y comprobación
+
+1. Instalar la extensión en `ext/university/community` dentro de la instalación phpBB.
+2. Habilitar `university/community` desde el ACP.
+3. Seguir el seed y la matriz de permisos documentados en la raíz del repositorio.
+4. Probar los ACL con cuentas de demostración desde **ACP → Permisos → Probar permisos de usuario**.
+
+La activación solo habilita el módulo; no aplica automáticamente la configuración ACP. Las categorías, perfiles, ACL y usuarios no deben darse por configurados hasta completar esos pasos en la instancia.

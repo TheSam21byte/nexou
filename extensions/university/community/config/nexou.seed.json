@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.1",
+  "categories": [
+    {
+      "slug": "universidades-peru",
+      "name": "Universidades del Perú",
+      "description": "Conversaciones entre estudiantes de universidades públicas y privadas del país.",
+      "forums": [
+        {
+          "slug": "universidades-publicas",
+          "name": "Universidades públicas",
+          "description": "Experiencias, consultas y avisos de universidades públicas."
+        },
+        {
+          "slug": "universidades-privadas",
+          "name": "Universidades privadas",
+          "description": "Experiencias, consultas y avisos de universidades privadas."
+        },
+        {
+          "slug": "universidades-regiones",
+          "name": "Universidades por región",
+          "description": "Intercambio entre comunidades universitarias de todas las regiones."
+        }
+      ]
+    },
+    {
+      "slug": "vida-universitaria",
+      "name": "Vida universitaria",
+      "description": "Orientación para la vida académica y cotidiana en la universidad.",
+      "forums": [
+        {
+          "slug": "admision-matricula",
+          "name": "Admisión y matrícula",
+          "description": "Consultas sobre procesos de ingreso y matrícula."
+        },
+        {
+          "slug": "cursos-ciclos",
+          "name": "Cursos y ciclos",
+          "description": "Organización, carga académica y experiencias de estudio."
+        },
+        {
+          "slug": "servicios-campus",
+          "name": "Servicios y campus",
+          "description": "Bibliotecas, transporte, alimentación y servicios estudiantiles."
+        }
+      ]
+    },
+    {
+      "slug": "recursos-academicos",
+      "name": "Recursos académicos",
+      "description": "Herramientas y recursos compartidos con permiso de difusión.",
+      "forums": [
+        {
+          "slug": "metodos-estudio",
+          "name": "Métodos de estudio",
+          "description": "Técnicas, organización y apoyo entre estudiantes."
+        },
+        {
+          "slug": "herramientas-recursos",
+          "name": "Herramientas y recursos",
+          "description": "Software, bibliografía y recursos legalmente compartibles."
+        }
+      ]
+    },
+    {
+      "slug": "becas-oportunidades",
+      "name": "Becas y oportunidades",
+      "description": "Convocatorias, prácticas, empleos y eventos para estudiantes.",
+      "forums": [
+        {
+          "slug": "becas-convocatorias",
+          "name": "Becas y convocatorias",
+          "description": "Oportunidades con fuente y fecha de cierre indicadas."
+        },
+        {
+          "slug": "practicas-empleo",
+          "name": "Prácticas y empleo",
+          "description": "Prácticas preprofesionales, empleo y orientación laboral."
+        }
+      ]
+    },
+    {
+      "slug": "tecnologia-investigacion",
+      "name": "Tecnología e investigación",
+      "description": "Proyectos, investigación y colaboración interdisciplinaria.",
+      "forums": [
+        {
+          "slug": "proyectos-investigacion",
+          "name": "Proyectos e investigación",
+          "description": "Ideas, tesis, grupos y colaboración de investigación."
+        },
+        {
+          "slug": "tecnologia-desarrollo",
+          "name": "Tecnología y desarrollo",
+          "description": "Herramientas, programación y tecnología aplicada."
+        }
+      ]
+    },
+    {
+      "slug": "experiencias-recomendaciones",
+      "name": "Experiencias y recomendaciones",
+      "description": "Consejos basados en experiencias personales y respetuosas.",
+      "forums": [
+        {
+          "slug": "consejos-experiencias",
+          "name": "Consejos y experiencias",
+          "description": "Relatos y recomendaciones útiles para estudiantes."
+        },
+        {
+          "slug": "orientacion-universitaria",
+          "name": "Orientación universitaria",
+          "description": "Preguntas y respuestas sobre decisiones académicas."
+        }
+      ]
+    },
+    {
+      "slug": "comunidad-general",
+      "name": "Comunidad general",
+      "description": "Espacios comunes para conocerse, proponer mejoras y pedir ayuda.",
+      "forums": [
+        {
+          "slug": "presentaciones",
+          "name": "Presentaciones",
+          "description": "Preséntate sin publicar información personal sensible."
+        },
+        {
+          "slug": "sugerencias-soporte",
+          "name": "Sugerencias y soporte",
+          "description": "Ayuda sobre NexoU y propuestas para la comunidad."
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "slug": "estudiantes",
+      "name": "Estudiantes NexoU",
+      "role_template": "ROLE_FORUM_STANDARD"
+    },
+    {
+      "slug": "moderadores-comunidad",
+      "name": "Moderadores de comunidad",
+      "role_template": "ROLE_MOD_STANDARD"
+    },
+    {
+      "slug": "equipo-comunidad",
+      "name": "Equipo de comunidad",
+      "role_template": "ROLE_MOD_FULL"
+    }
+  ],
+  "profile_fields": [
+    {
+      "key": "university_type",
+      "label": "Tipo de universidad",
+      "type": "dropdown",
+      "required": false,
+      "choices": [
+        "Pública",
+        "Privada",
+        "Otra"
+      ]
+    },
+    {
+      "key": "university_name",
+      "label": "Universidad",
+      "type": "string",
+      "required": false
+    },
+    {
+      "key": "university_region",
+      "label": "Región",
+      "type": "dropdown",
+      "required": false,
+      "choices": [
+        "Amazonas",
+        "Áncash",
+        "Apurímac",
+        "Arequipa",
+        "Ayacucho",
+        "Cajamarca",
+        "Callao",
+        "Cusco",
+        "Huancavelica",
+        "Huánuco",
+        "Ica",
+        "Junín",
+        "La Libertad",
+        "Lambayeque",
+        "Lima",
+        "Loreto",
+        "Madre de Dios",
+        "Moquegua",
+        "Pasco",
+        "Piura",
+        "Puno",
+        "San Martín",
+        "Tacna",
+        "Tumbes",
+        "Ucayali"
+      ]
+    },
+    {
+      "key": "study_area",
+      "label": "Área de estudios",
+      "type": "dropdown",
+      "required": false,
+      "choices": [
+        "Ciencias",
+        "Ciencias de la salud",
+        "Ciencias sociales",
+        "Humanidades",
+        "Ingeniería",
+        "Otra"
+      ]
+    },
+    {
+      "key": "study_stage",
+      "label": "Etapa de estudios",
+      "type": "dropdown",
+      "required": false,
+      "choices": [
+        "Pregrado",
+        "Posgrado",
+        "Egresado",
+        "Otra"
+      ]
+    }
+  ],
+  "permissions": {
+    "guest_role": "ROLE_FORUM_READONLY",
+    "registered_role": "ROLE_FORUM_STANDARD",
+    "category_role": "ROLE_FORUM_READONLY"
+  },
+  "demo": {
+    "users": [
+      {
+        "username": "ana_demo",
+        "display_name": "Ana (demo)",
+        "email": "ana.demo@example.invalid",
+        "group": "estudiantes",
+        "profile": {
+          "university_type": "Pública",
+          "university_name": "Universidad Nacional Mayor de San Marcos",
+          "university_region": "Lima",
+          "study_area": "Ingeniería",
+          "study_stage": "Pregrado"
+        }
+      },
+      {
+        "username": "marco_demo",
+        "display_name": "Marco (demo)",
+        "email": "marco.demo@example.invalid",
+        "group": "estudiantes",
+        "profile": {
+          "university_type": "Privada",
+          "university_name": "Pontificia Universidad Católica del Perú",
+          "university_region": "Lima",
+          "study_area": "Ciencias sociales",
+          "study_stage": "Pregrado"
+        }
+      },
+      {
+        "username": "mod_comunidad_demo",
+        "display_name": "Moderación (demo)",
+        "email": "moderacion.demo@example.invalid",
+        "group": "moderadores-comunidad",
+        "profile": {
+          "university_type": "Pública",
+          "university_name": "Universidad Nacional de San Agustín",
+          "university_region": "Arequipa",
+          "study_area": "Ciencias",
+          "study_stage": "Pregrado"
+        }
+      }
+    ],
+    "topics": [
+      {
+        "slug": "demo-presentacion-ana",
+        "forum": "presentaciones",
+        "author": "ana_demo",
+        "title": "Me presento: estudiante de ingeniería en Lima",
+        "body": "Hola, soy Ana (cuenta ficticia de demostración). ¿Qué herramientas recomiendan para organizar proyectos en equipo?"
+      },
+      {
+        "slug": "demo-becas-marco",
+        "forum": "becas-convocatorias",
+        "author": "marco_demo",
+        "title": "¿Cómo organizar la búsqueda de becas?",
+        "body": "Estoy armando una lista de convocatorias. Sugiero anotar siempre la fuente oficial, requisitos y fecha de cierre. Este mensaje es un ejemplo ficticio."
+      },
+      {
+        "slug": "demo-datos-ana",
+        "forum": "proyectos-investigacion",
+        "author": "ana_demo",
+        "title": "Busco compañeros para un proyecto de datos abiertos",
+        "body": "Ejemplo ficticio: me interesa explorar datos públicos para un proyecto universitario. ¿Qué repositorios o prácticas recomiendan?"
+      }
+    ]
+  }
+}
