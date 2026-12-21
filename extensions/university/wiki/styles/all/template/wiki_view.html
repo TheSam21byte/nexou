@@ -1,0 +1,36 @@
+{% INCLUDE 'overall_header.html' %}
+
+<div class="panel nexou-wiki-panel">
+    <div class="inner">
+        <div class="nexou-wiki-breadcrumb">
+            <a href="{{ U_WIKI_INDEX }}">{{ lang('UNIVERSITY_WIKI_BACK_INDEX') }}</a> &rsaquo;
+            <a href="{{ U_WIKI_CATEGORY }}">{{ WIKI_CATEGORY_NAME }}</a>
+        </div>
+
+        <div class="nexou-wiki-header">
+            <div>
+                <h2>{{ WIKI_TITLE }}</h2>
+                {% if WIKI_SUMMARY %}
+                    <p class="nexou-wiki-summary">{{ WIKI_SUMMARY }}</p>
+                {% endif %}
+            </div>
+            <div class="nexou-wiki-actions">
+                {% if S_WIKI_CAN_EDIT %}
+                    <a href="{{ U_WIKI_EDIT }}" class="button1">{{ lang('UNIVERSITY_WIKI_EDIT_BTN') }}</a>
+                {% endif %}
+                <a href="{{ U_WIKI_HISTORY }}" class="button2">{{ lang('UNIVERSITY_WIKI_HISTORY_BTN') }} (v{{ WIKI_REVISION }})</a>
+            </div>
+        </div>
+
+        <div class="nexou-wiki-meta-bar">
+            <span>{{ lang('UNIVERSITY_WIKI_META_AUTHOR') }}: <strong>{{ WIKI_AUTHOR }}</strong></span>
+            <span>{{ lang('UNIVERSITY_WIKI_META_EDITOR') }}: <strong>{{ WIKI_LAST_EDITOR }}</strong></span>
+            <span>{{ lang('UNIVERSITY_WIKI_META_UPDATED') }}: {{ WIKI_UPDATED_AT }}</span>
+            <span>{{ lang('UNIVERSITY_WIKI_META_REVISION') }}: <strong>v{{ WIKI_REVISION }}</strong></span>
+        </div>
+
+        <div class="nexou-wiki-content">{{ WIKI_CONTENT|nl2br }}</div>
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}

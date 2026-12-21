@@ -29,7 +29,7 @@ class Settings(BaseSettings):
 
     # Configuración opcional para fases posteriores (no requerida en Fase 0)
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
-    gemini_model: str = Field(default="gemini-2.5-flash-lite", alias="GEMINI_MODEL")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite", alias="GEMINI_MODEL")
     ollama_base_url: str = Field(
         default="http://host.docker.internal:11434", alias="OLLAMA_BASE_URL"
     )

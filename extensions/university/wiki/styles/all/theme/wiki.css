@@ -1,0 +1,154 @@
+/* Estilos exclusivos de la extensión university/wiki (sin editar el tema compartido) */
+
+.nexou-wiki-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.nexou-wiki-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.nexou-wiki-breadcrumb {
+    font-size: 0.9em;
+    margin-bottom: 0.75rem;
+    color: #475569;
+}
+
+.nexou-wiki-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.nexou-wiki-search input[type="search"] {
+    flex: 1 1 260px;
+}
+
+.nexou-wiki-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+}
+
+.nexou-wiki-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.nexou-wiki-chip.is-active,
+.nexou-wiki-chip:hover {
+    border-color: #14b8a6;
+    background: #f0fdfa;
+    color: #115e59;
+}
+
+.nexou-wiki-count {
+    font-size: 0.8em;
+    color: #64748b;
+}
+
+.nexou-wiki-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.nexou-wiki-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #14b8a6;
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.nexou-wiki-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82em;
+}
+
+.nexou-wiki-cat {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+.nexou-wiki-rev {
+    display: inline-block;
+    background: #14b8a6;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.nexou-wiki-summary {
+    color: #334155;
+    margin: 0.25rem 0;
+}
+
+.nexou-wiki-meta,
+.nexou-wiki-meta-bar {
+    font-size: 0.86em;
+    color: #475569;
+}
+
+.nexou-wiki-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.65rem 0.9rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.nexou-wiki-content {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    line-height: 1.65;
+    color: #0f172a;
+}
+
+.nexou-wiki-error {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    color: #991b1b;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.nexou-wiki-form .inputbox {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nexou-wiki-table {
+    width: 100%;
+    border-collapse: collapse;
+}

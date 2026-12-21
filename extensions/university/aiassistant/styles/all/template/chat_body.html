@@ -2,49 +2,75 @@
 
 <div class="panel nexou-ai-panel">
     <div class="inner">
-        <h2>{{ lang('UNIVERSITY_AIASSISTANT_CHAT_TITLE') }}</h2>
-        <p>{{ lang('UNIVERSITY_AIASSISTANT_CHAT_INTRO') }}</p>
-
-        <div class="nexou-ai-notice" role="note">
-            {{ lang('UNIVERSITY_AIASSISTANT_PRIVACY_NOTICE') }}
+        <div class="nexou-ai-chat-header">
+            <div>
+                <h2>Asistente Universitario IA — NexoU</h2>
+                <p class="nexou-ai-subtitle">Realiza consultas sobre vida universitaria, métodos de estudio, tesis, becas o prácticas preprofesionales.</p>
+            </div>
         </div>
 
-        {% if AIASSISTANT_ERROR %}
-            <div class="error nexou-ai-error" role="alert">
-                {{ AIASSISTANT_ERROR }}
-            </div>
-        {% endif %}
+        <div class="nexou-ai-notice" role="note">
+            Aviso: tus consultas se procesan con IA para orientación académica. No compartas contraseñas, DNI ni datos privados. Las respuestas nunca se publican automáticamente en el foro.
+        </div>
 
-        <form method="post" action="{{ U_AIASSISTANT_CHAT_ACTION }}" class="nexou-ai-form">
+        <div id="nexou-ai-chat-thread" class="nexou-ai-thread" aria-live="polite">
+            <div class="nexou-ai-msg nexou-ai-msg--assistant">
+                <div class="nexou-ai-msg-meta">
+                    <strong>Asistente NexoU</strong>
+                </div>
+                <div class="nexou-ai-msg-body">
+                    <p>¡Hola! Soy el asistente académico de <strong>NexoU</strong>. Puedo orientarte sobre organización de estudios, plan de tesis, becas, prácticas y recursos universitarios en el Perú. ¿En qué te ayudo hoy?</p>
+                </div>
+            </div>
+
+            {% if AIASSISTANT_PROMPT_INPUT and AIASSISTANT_ANSWER %}
+                <div class="nexou-ai-msg nexou-ai-msg--user">
+                    <div class="nexou-ai-msg-meta"><strong>Tú</strong></div>
+                    <div class="nexou-ai-msg-body"><p>{{ AIASSISTANT_PROMPT_INPUT }}</p></div>
+                </div>
+                <div class="nexou-ai-msg nexou-ai-msg--assistant">
+                    <div class="nexou-ai-msg-meta">
+                        <strong>Asistente NexoU</strong>
+                        {% if AIASSISTANT_PROVIDER %}
+                            <span class="nexou-ai-badge">{{ AIASSISTANT_PROVIDER }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="nexou-ai-msg-body nexou-ai-answer" data-raw-markdown="1">{{ AIASSISTANT_ANSWER }}</div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div id="nexou-ai-chat-error" class="error nexou-ai-error" role="alert"{% if not AIASSISTANT_ERROR %} hidden{% endif %}>
+            {{ AIASSISTANT_ERROR }}
+        </div>
+
+        <form
+            id="nexou-ai-chat-form"
+            method="post"
+            action="{{ U_AIASSISTANT_CHAT_ACTION }}"
+            data-send-endpoint="{{ U_AIASSISTANT_CHAT_SEND }}"
+            class="nexou-ai-form"
+        >
             <fieldset>
-                <label for="ai_message"><strong>{{ lang('UNIVERSITY_AIASSISTANT_PROMPT_LABEL') }}</strong></label>
+                <label for="ai_message" class="sr-only">Tu consulta</label>
                 <textarea
                     id="ai_message"
                     name="ai_message"
-                    rows="5"
+                    rows="3"
                     maxlength="3500"
                     class="inputbox nexou-ai-textarea"
-                    placeholder="{{ lang('UNIVERSITY_AIASSISTANT_PROMPT_PLACEHOLDER') }}"
+                    placeholder="Escribe tu consulta aquí... (Enter para enviar, Shift+Enter para nueva línea)"
                     required
-                >{{ AIASSISTANT_PROMPT_INPUT }}</textarea>
+                ></textarea>
             </fieldset>
-            <fieldset class="submit-buttons">
-                <input type="submit" name="submit" value="{{ lang('UNIVERSITY_AIASSISTANT_SUBMIT') }}" class="button1" />
-                {{ S_FORM_TOKEN }}
-            </fieldset>
-        </form>
-
-        {% if AIASSISTANT_ANSWER %}
-            <div class="nexou-ai-result" aria-live="polite">
-                <div class="nexou-ai-result-header">
-                    <h3>{{ lang('UNIVERSITY_AIASSISTANT_ANSWER_HEADING') }}</h3>
-                    {% if AIASSISTANT_PROVIDER %}
-                        <span class="nexou-ai-badge">{{ AIASSISTANT_PROVIDER }}</span>
-                    {% endif %}
-                </div>
-                <div class="nexou-ai-answer">{{ AIASSISTANT_ANSWER|nl2br }}</div>
+            <div class="nexou-ai-form-footer">
+                <span id="nexou-ai-remaining" class="nexou-ai-hint"></span>
+                <button type="submit" name="submit" value="1" id="nexou-ai-chat-submit" class="button1 nexou-ai-submit-btn">
+                    Consultar al asistente
+                </button>
             </div>
-        {% endif %}
+            {{ S_FORM_TOKEN }}
+        </form>
     </div>
 </div>
 

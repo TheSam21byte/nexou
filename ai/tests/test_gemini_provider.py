@@ -38,7 +38,7 @@ def _client_with_fake_gemini(
         AI_PROVIDER="gemini",
         AI_INTERNAL_TOKEN="gemini-test-token-32chars-minimum",
         GEMINI_API_KEY="fake-secret-key-should-never-leak",
-        GEMINI_MODEL="gemini-2.5-flash-lite",
+        GEMINI_MODEL="gemini-3.5-flash-lite",
         AI_REQUEST_TIMEOUT_SECONDS=5.0,
         AI_MAX_INPUT_CHARS=4000,
     )
@@ -92,7 +92,7 @@ def test_gemini_chat_wraps_untrusted_content_and_returns_answer() -> None:
     assert len(data["sources"]) == 1
     assert fake_sdk.models.last_call is not None
     assert "<untrusted_forum_content" in fake_sdk.models.last_call["contents"]
-    assert fake_sdk.models.last_call["model"] == "gemini-2.5-flash-lite"
+    assert fake_sdk.models.last_call["model"] == "gemini-3.5-flash-lite"
 
 
 def test_gemini_summarize_parses_structured_json() -> None:

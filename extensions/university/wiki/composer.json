@@ -1,14 +1,14 @@
 {
     "name": "university/wiki",
     "type": "phpbb-extension",
-    "description": "Esqueleto base de extensión Wiki colaborativa con revisiones y ACL propios. Módulo reservado para E4.",
+    "description": "Wiki colaborativa de NexoU con categorías, artículos, historial de revisiones, búsqueda básica, permisos independientes y seed demostrativo.",
     "homepage": "https://example.invalid/nexou",
-    "version": "0.1.0-dev",
-    "time": "2026-12-19",
+    "version": "1.0.0",
+    "time": "2026-12-21",
     "license": "GPL-2.0-only",
     "authors": [
         {
-            "name": "E4 — Wiki",
+            "name": "NexoU Team (Wiki MVP)",
             "role": "Wiki & Knowledge Management"
         }
     ],
@@ -17,7 +17,7 @@
         "composer/installers": "~1.0"
     },
     "extra": {
-        "display-name": "University Wiki (Skeleton)",
+        "display-name": "University Wiki (NexoU)",
         "soft-require": {
             "phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
         }

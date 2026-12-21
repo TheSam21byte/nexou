@@ -1,0 +1,64 @@
+{% INCLUDE 'overall_header.html' %}
+
+<div class="panel nexou-wiki-panel">
+    <div class="inner">
+        <div class="nexou-wiki-header">
+            <div>
+                <h2>{{ lang('UNIVERSITY_WIKI_TITLE') }}</h2>
+                <p>{{ lang('UNIVERSITY_WIKI_INTRO') }}</p>
+            </div>
+            {% if S_WIKI_CAN_CREATE %}
+                <a href="{{ U_WIKI_CREATE }}" class="button1 nexou-wiki-cta">{{ lang('UNIVERSITY_WIKI_NEW_ARTICLE') }}</a>
+            {% endif %}
+        </div>
+
+        <form method="get" action="{{ U_WIKI_INDEX }}" class="nexou-wiki-search">
+            {% if WIKI_SELECTED_CATEGORY %}
+                <input type="hidden" name="category" value="{{ WIKI_SELECTED_CATEGORY }}" />
+            {% endif %}
+            <input
+                type="search"
+                name="q"
+                value="{{ WIKI_SEARCH_QUERY }}"
+                class="inputbox"
+                placeholder="{{ lang('UNIVERSITY_WIKI_SEARCH_PLACEHOLDER') }}"
+            />
+            <button type="submit" class="button1">{{ lang('UNIVERSITY_WIKI_SEARCH_BTN') }}</button>
+        </form>
+
+        <div class="nexou-wiki-categories">
+            <a href="{{ U_WIKI_INDEX }}" class="nexou-wiki-chip{% if not WIKI_SELECTED_CATEGORY %} is-active{% endif %}">
+                {{ lang('UNIVERSITY_WIKI_ALL_CATEGORIES') }}
+            </a>
+            {% for cat in loops.wiki_categories %}
+                <a href="{{ cat.U_FILTER }}" class="nexou-wiki-chip{% if cat.S_ACTIVE %} is-active{% endif %}">
+                    {{ cat.NAME }} <span class="nexou-wiki-count">{{ cat.ARTICLE_COUNT }}</span>
+                </a>
+            {% endfor %}
+        </div>
+
+        {% if loops.wiki_articles %}
+            <div class="nexou-wiki-grid">
+                {% for art in loops.wiki_articles %}
+                    <article class="nexou-wiki-card">
+                        <div class="nexou-wiki-card-top">
+                            <span class="nexou-wiki-cat">{{ art.CATEGORY_NAME }}</span>
+                            <span class="nexou-wiki-rev">v{{ art.REVISION }}</span>
+                        </div>
+                        <h3><a href="{{ art.U_VIEW }}">{{ art.TITLE }}</a></h3>
+                        {% if art.SUMMARY %}
+                            <p class="nexou-wiki-summary">{{ art.SUMMARY }}</p>
+                        {% endif %}
+                        <div class="nexou-wiki-meta">
+                            {{ lang('UNIVERSITY_WIKI_META_EDITOR') }}: <strong>{{ art.LAST_EDITOR }}</strong> · {{ art.UPDATED_AT }}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="nexou-wiki-empty">{{ lang('UNIVERSITY_WIKI_EMPTY') }}</p>
+        {% endif %}
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}

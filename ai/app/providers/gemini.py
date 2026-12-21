@@ -42,7 +42,7 @@ class GeminiAIProvider:
         client: Any | None = None,
     ) -> None:
         self._api_key = api_key.strip()
-        self._model = model.strip() or "gemini-2.5-flash-lite"
+        self._model = model.strip() or "gemini-3.5-flash-lite"
         self._client = client
 
     def is_configured(self) -> tuple[bool, str]:

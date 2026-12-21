@@ -131,7 +131,11 @@ class main_listener implements EventSubscriberInterface
         $token_sid = ($this->user->data['user_id'] == ANONYMOUS && !empty($this->user->session_id))
             ? $this->user->session_id
             : '';
-        $token = sha1($now . $this->user->data['user_form_salt'] . $form_key . $token_sid);
+        $token = hash_hmac(
+            'sha256',
+            (string) $now . '|' . $form_key . '|' . $token_sid,
+            (string) $this->user->data['user_form_salt']
+        );
 
         return [
             'creation_time' => $now,

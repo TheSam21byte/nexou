@@ -6,6 +6,11 @@ university_aiassistant_chat:
     path: /aiassistant/chat
     defaults: { _controller: university.aiassistant.controller.chat:handle }
 
+university_aiassistant_chat_send:
+    path: /aiassistant/chat/send
+    defaults: { _controller: university.aiassistant.controller.chat:send }
+    methods: [POST]
+
 university_aiassistant_summarize:
     path: /aiassistant/summarize/{topic_id}
     defaults: { _controller: university.aiassistant.controller.topic:summarize }

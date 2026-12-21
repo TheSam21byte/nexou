@@ -19,7 +19,7 @@ En tu `.env` local (nunca versionado en Git):
 ```env
 AI_PROVIDER=gemini
 GEMINI_API_KEY=<TU_API_KEY_DE_GOOGLE_AI_STUDIO>
-GEMINI_MODEL=gemini-2.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 Luego reinicia el contenedor `ai`:
 ```bash

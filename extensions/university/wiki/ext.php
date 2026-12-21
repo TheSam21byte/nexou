@@ -1,7 +1,6 @@
 <?php
 /**
- * Esqueleto mínimo activable/desactivable para el módulo de E4 (university/wiki).
- * No contiene lógica de dominio ni tablas funcionales en Fase 0.
+ * Extensión university/wiki para phpBB 3.3.
  */
 
 namespace university\wiki;

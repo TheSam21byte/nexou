@@ -1,0 +1,51 @@
+{% INCLUDE 'overall_header.html' %}
+
+<div class="panel nexou-wiki-panel">
+    <div class="inner">
+        <h2>{{ WIKI_FORM_TITLE }}</h2>
+
+        {% if WIKI_ERROR %}
+            <div class="error nexou-wiki-error" role="alert">{{ WIKI_ERROR }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ U_WIKI_ACTION }}" class="nexou-wiki-form">
+            <fieldset>
+                <dl>
+                    <dt><label for="wiki_category_id">{{ lang('UNIVERSITY_WIKI_FIELD_CATEGORY') }}:</label></dt>
+                    <dd>
+                        <select id="wiki_category_id" name="wiki_category_id" class="inputbox">
+                            {% for cat in loops.wiki_categories %}
+                                <option value="{{ cat.ID }}"{% if cat.S_SELECTED %} selected{% endif %}>{{ cat.NAME }}</option>
+                            {% endfor %}
+                        </select>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt><label for="wiki_title">{{ lang('UNIVERSITY_WIKI_FIELD_TITLE') }}:</label></dt>
+                    <dd><input type="text" id="wiki_title" name="wiki_title" value="{{ WIKI_TITLE }}" maxlength="200" class="inputbox" required /></dd>
+                </dl>
+                <dl>
+                    <dt><label for="wiki_summary">{{ lang('UNIVERSITY_WIKI_FIELD_SUMMARY') }}:</label></dt>
+                    <dd><input type="text" id="wiki_summary" name="wiki_summary" value="{{ WIKI_SUMMARY }}" maxlength="300" class="inputbox" /></dd>
+                </dl>
+                <dl>
+                    <dt><label for="wiki_content">{{ lang('UNIVERSITY_WIKI_FIELD_CONTENT') }}:</label></dt>
+                    <dd><textarea id="wiki_content" name="wiki_content" rows="12" class="inputbox" required>{{ WIKI_CONTENT }}</textarea></dd>
+                </dl>
+                {% if S_WIKI_EDIT_MODE %}
+                <dl>
+                    <dt><label for="wiki_edit_note">{{ lang('UNIVERSITY_WIKI_FIELD_NOTE') }}:</label></dt>
+                    <dd><input type="text" id="wiki_edit_note" name="wiki_edit_note" value="{{ WIKI_EDIT_NOTE }}" maxlength="255" class="inputbox" /></dd>
+                </dl>
+                {% endif %}
+            </fieldset>
+            <fieldset class="submit-buttons">
+                <input type="submit" name="submit" value="{{ lang('UNIVERSITY_WIKI_SAVE_BTN') }}" class="button1" />
+                <a href="{{ U_WIKI_CANCEL }}" class="button2">{{ lang('UNIVERSITY_WIKI_CANCEL_BTN') }}</a>
+                {{ S_FORM_TOKEN }}
+            </fieldset>
+        </form>
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}

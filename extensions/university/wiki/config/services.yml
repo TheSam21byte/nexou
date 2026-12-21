@@ -1,0 +1,42 @@
+parameters:
+    university.wiki.tables.categories: '%core.table_prefix%university_wiki_categories'
+    university.wiki.tables.articles: '%core.table_prefix%university_wiki_articles'
+    university.wiki.tables.revisions: '%core.table_prefix%university_wiki_revisions'
+
+services:
+    university.wiki.manager:
+        class: university\wiki\service\wiki_manager
+        arguments:
+            - '@dbal.conn'
+            - '%university.wiki.tables.categories%'
+            - '%university.wiki.tables.articles%'
+            - '%university.wiki.tables.revisions%'
+
+    university.wiki.controller:
+        class: university\wiki\controller\wiki_controller
+        arguments:
+            - '@controller.helper'
+            - '@template'
+            - '@language'
+            - '@user'
+            - '@auth'
+            - '@request'
+            - '@university.wiki.manager'
+
+    university.wiki.listener:
+        class: university\wiki\event\main_listener
+        arguments:
+            - '@controller.helper'
+            - '@template'
+            - '@auth'
+        tags:
+            - { name: event.listener }
+
+    university.wiki.command.seed:
+        class: university\wiki\command\seed
+        arguments:
+            - '@user'
+            - '@dbal.conn'
+            - '@university.wiki.manager'
+        tags:
+            - { name: console.command }

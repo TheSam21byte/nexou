@@ -1,0 +1,32 @@
+university_wiki_index:
+    path: /wiki
+    defaults: { _controller: university.wiki.controller:index }
+
+university_wiki_create:
+    path: /wiki/new
+    defaults: { _controller: university.wiki.controller:create }
+
+university_wiki_view:
+    path: /wiki/article/{slug}
+    defaults: { _controller: university.wiki.controller:view }
+    requirements:
+        slug: '[a-z0-9-]+'
+
+university_wiki_edit:
+    path: /wiki/article/{slug}/edit
+    defaults: { _controller: university.wiki.controller:edit }
+    requirements:
+        slug: '[a-z0-9-]+'
+
+university_wiki_history:
+    path: /wiki/article/{slug}/history
+    defaults: { _controller: university.wiki.controller:history }
+    requirements:
+        slug: '[a-z0-9-]+'
+
+university_wiki_revision:
+    path: /wiki/article/{slug}/revision/{revision_number}
+    defaults: { _controller: university.wiki.controller:revision }
+    requirements:
+        slug: '[a-z0-9-]+'
+        revision_number: '\d+'

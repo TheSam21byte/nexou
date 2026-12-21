@@ -25,7 +25,7 @@ UNIVERSITY_SYSTEM_INSTRUCTION = (
     "4. No inventes fechas oficiales, enlaces, reglamentos ni resultados institucionales. "
     "Recomienda verificar convocatorias y trámites en fuentes oficiales de cada universidad.\n"
     "5. No solicites ni repitas datos personales sensibles (DNI, teléfonos, contraseñas).\n"
-    "6. Responde en el idioma solicitado (español por defecto) y mantén respuestas concisas."
+    "6. Responde siempre en español (idioma principal de NexoU), salvo que el estudiante escriba su consulta explícitamente en inglés. Mantén respuestas claras, bien estructuradas y concisas."
 )
 
 TONE_GUIDANCE = {
@@ -40,7 +40,10 @@ def _lang_label(locale: str) -> str:
 
 
 def build_chat_prompt(payload: ChatRequest) -> str:
-    parts = [f"Idioma de respuesta requerido: {_lang_label(payload.locale)}."]
+    parts = [
+        "Idioma: responde en español si la consulta está en español (idioma principal de NexoU); "
+        "si la consulta está escrita en inglés, responde en inglés."
+    ]
     if payload.context:
         parts.append("Contexto autorizado proporcionado por la comunidad:")
         for idx, item in enumerate(payload.context, start=1):
@@ -65,7 +68,7 @@ def build_summarize_prompt(payload: SummarizeRequest) -> str:
         for idx, post in enumerate(payload.posts, start=1)
     )
     return (
-        f"Idioma de salida requerido: {_lang_label(payload.locale)}.\n"
+        "Idioma: redacta el resumen y los puntos clave en español (idioma principal de NexoU).\n"
         f"Resume objetivamente el siguiente hilo del foro universitario titulado: \"{payload.topic_title}\".\n"
         "Devuelve un resumen breve (2 a 4 oraciones) y entre 2 y 5 puntos clave accionables "
         "o acuerdos relevantes del hilo. No inventes información que no esté presente.\n\n"
@@ -87,7 +90,7 @@ def build_suggest_prompt(payload: SuggestRequest) -> str:
         else ""
     )
     return (
-        f"Idioma de salida requerido: {_lang_label(payload.locale)}.\n"
+        "Idioma: redacta el borrador en español (idioma principal de NexoU).\n"
         f"Redacta un borrador de respuesta (tono {tone_desc}) para el hilo: \"{payload.topic_title}\".\n"
         f"{goal_line}"
         "El texto será revisado y editado manualmente por el estudiante antes de publicarlo. "

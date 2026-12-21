@@ -103,8 +103,7 @@ class topic_controller
             ], 422);
         }
 
-        $locale = (strpos((string) $this->user->lang_name, 'es') === 0) ? 'es' : 'en';
-        $result = $this->ai_client->summarize((string) $topic['topic_title'], $posts, $locale);
+        $result = $this->ai_client->summarize((string) $topic['topic_title'], $posts, 'es');
         if (!$result['ok']) {
             return new JsonResponse([
                 'ok' => false,
@@ -162,13 +161,12 @@ class topic_controller
             ], 422);
         }
 
-        $locale = (strpos((string) $this->user->lang_name, 'es') === 0) ? 'es' : 'en';
         $result = $this->ai_client->suggest(
             (string) $topic['topic_title'],
             $posts,
             $user_goal,
             $tone,
-            $locale
+            'es'
         );
 
         if (!$result['ok']) {

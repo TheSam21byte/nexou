@@ -1,0 +1,42 @@
+{% INCLUDE 'overall_header.html' %}
+
+<div class="panel nexou-wiki-panel">
+    <div class="inner">
+        <div class="nexou-wiki-breadcrumb">
+            <a href="{{ U_WIKI_INDEX }}">{{ lang('UNIVERSITY_WIKI_BACK_INDEX') }}</a> &rsaquo;
+            <a href="{{ U_WIKI_ARTICLE }}">{{ WIKI_TITLE }}</a>
+        </div>
+
+        <h2>{{ lang('UNIVERSITY_WIKI_HISTORY_TITLE') }}: {{ WIKI_TITLE }}</h2>
+
+        <table class="table1 nexou-wiki-table">
+            <thead>
+                <tr>
+                    <th>{{ lang('UNIVERSITY_WIKI_META_REVISION') }}</th>
+                    <th>{{ lang('UNIVERSITY_WIKI_META_EDITOR') }}</th>
+                    <th>{{ lang('UNIVERSITY_WIKI_META_UPDATED') }}</th>
+                    <th>{{ lang('UNIVERSITY_WIKI_META_NOTE') }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rev in loops.wiki_revisions %}
+                    <tr>
+                        <td>
+                            <strong>v{{ rev.NUMBER }}</strong>
+                            {% if rev.S_CURRENT %}
+                                <span class="nexou-wiki-rev">{{ lang('UNIVERSITY_WIKI_CURRENT_BADGE') }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ rev.EDITOR }}</td>
+                        <td>{{ rev.CREATED_AT }}</td>
+                        <td>{{ rev.EDIT_NOTE }}</td>
+                        <td><a href="{{ rev.U_VIEW_REV }}" class="button2">{{ lang('UNIVERSITY_WIKI_VIEW_REV') }}</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}

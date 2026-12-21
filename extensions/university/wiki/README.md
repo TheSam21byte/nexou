@@ -1,24 +1,28 @@
 # Extensión `university/wiki`
 
-**Responsable:** E4  
+**Responsable del módulo:** Carpio (implementación MVP completada para integración)  
 **Rutas autorizadas:** `extensions/university/wiki/`  
-**Dependencia pública:** APIs, sistema de permisos y migraciones nativas de phpBB 3.3 (no importar clases internas de `university/community` ni `university/aiassistant`).
+**Dependencia pública:** APIs, autenticación, migraciones y permisos nativos de phpBB 3.3.
 
-## Estado en Fase 0
-Este directorio contiene únicamente un **esqueleto mínimo activable y desactivable** (`composer.json` + `ext.php`). **No incluye tablas funcionales ni lógica de dominio.**
-
-## Convenciones obligatorias para E4
-- Usar el namespace `university\wiki\...`.
-- Prefijar tablas propias con `$this->table_prefix . 'university_wiki_*'` (ej. `phpbb_university_wiki_pages`, `phpbb_university_wiki_revisions`) mediante migraciones oficiales en `migrations/` con `update_schema()` y `revert_schema()`.
-- Prefijar servicios (`university.wiki.*`), rutas (`university_wiki_*`), permisos (`u_university_wiki_*`, `m_university_wiki_*`) y claves de idioma (`UNIVERSITY_WIKI_*`).
-- Nunca modificar tablas del núcleo de phpBB ni las tablas del módulo comunitario.
-
-## Flujo de desarrollo
-1. Crear rama `feature/wiki-<tarea>` desde `develop`.
-2. Implementar migraciones, repositorios/servicios, controladores, plantillas y pruebas dentro de `extensions/university/wiki/`.
-3. Validar activación, desactivación y reversión de migraciones en tu entorno Docker aislado.
-
-## Criterios de aceptación (Fase funcional de E4)
-- Creación y edición de artículos wiki con historial de revisiones consultable.
-- Permisos ACL por rol y validación/sanitización de entrada.
-- Migraciones reversibles y vistas propias sin alterar el tema compartido.
+## Funcionalidades implementadas
+- **Tablas propias mediante migración reversible (`migrations/v100_install.php`):**
+  - `phpbb_university_wiki_categories`
+  - `phpbb_university_wiki_articles`
+  - `phpbb_university_wiki_revisions`
+- **Permisos independientes de foros:**
+  - `u_university_wiki_view` (invitados y usuarios registrados)
+  - `u_university_wiki_create` (usuarios registrados)
+  - `u_university_wiki_edit` (usuarios registrados)
+  - `m_university_wiki_manage` (moderadores/administradores)
+- **Rutas públicas y de gestión:**
+  - `GET /app.php/wiki`: listado, filtro por categoría y búsqueda básica (`?q=...&category=...`).
+  - `GET/POST /app.php/wiki/new`: creación de artículos con validación y protección CSRF.
+  - `GET /app.php/wiki/article/{slug}`: lectura de artículo con metadatos y versión actual.
+  - `GET/POST /app.php/wiki/article/{slug}/edit`: edición con nota de cambio y generación automática de nueva revisión.
+  - `GET /app.php/wiki/article/{slug}/history`: historial de revisiones.
+  - `GET /app.php/wiki/article/{slug}/revision/{revision_number}`: consulta de revisión histórica.
+- **Seed sintético idempotente por CLI:**
+  ```bash
+  docker compose exec -u www-data phpbb php bin/phpbbcli.php nexou:wiki:seed
+  ```
+  Crea 6 categorías universitarias y 6 artículos demostrativos (incluyendo un historial de 2 revisiones en el artículo de plan de tesis) sin duplicar en ejecuciones repetidas.
