@@ -17,15 +17,39 @@ class InputLimitExceededError(AIServiceError):
         )
 
 
+class ProviderNotConfiguredError(AIServiceError):
+    def __init__(self, provider_name: str, reason: str) -> None:
+        super().__init__(
+            code="PROVIDER_NOT_CONFIGURED",
+            message=f"El proveedor '{provider_name}' no está configurado correctamente: {reason}",
+            status_code=503,
+        )
+
+
 class ProviderNotImplementedError(AIServiceError):
     def __init__(self, provider_name: str) -> None:
         super().__init__(
             code="PROVIDER_NOT_IMPLEMENTED",
             message=(
                 f"El proveedor '{provider_name}' está reservado para una fase posterior "
-                "y no está implementado en Fase 0. Usa AI_PROVIDER=mock."
+                "y no está implementado actualmente. Usa AI_PROVIDER=mock o AI_PROVIDER=gemini."
             ),
             status_code=501,
+        )
+
+
+class ProviderRateLimitError(AIServiceError):
+    def __init__(
+        self,
+        message: str = (
+            "El proveedor de IA alcanzó temporalmente su límite de consumo o cuota. "
+            "Intenta nuevamente en unos minutos."
+        ),
+    ) -> None:
+        super().__init__(
+            code="PROVIDER_RATE_LIMIT",
+            message=message,
+            status_code=429,
         )
 
 

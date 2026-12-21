@@ -2,6 +2,12 @@ services:
     university.aiassistant.ai_client:
         class: university\aiassistant\service\ai_client
 
+    university.aiassistant.rate_limiter:
+        class: university\aiassistant\service\rate_limiter
+        arguments:
+            - '@cache.driver'
+            - '@config'
+
     university.aiassistant.controller.status:
         class: university\aiassistant\controller\status_controller
         arguments:
@@ -10,7 +16,37 @@ services:
             - '@language'
             - '@university.aiassistant.ai_client'
 
+    university.aiassistant.controller.chat:
+        class: university\aiassistant\controller\chat_controller
+        arguments:
+            - '@controller.helper'
+            - '@template'
+            - '@language'
+            - '@user'
+            - '@auth'
+            - '@request'
+            - '@university.aiassistant.ai_client'
+            - '@university.aiassistant.rate_limiter'
+
+    university.aiassistant.controller.topic:
+        class: university\aiassistant\controller\topic_controller
+        arguments:
+            - '@dbal.conn'
+            - '@user'
+            - '@auth'
+            - '@request'
+            - '@language'
+            - '@cache.driver'
+            - '@config'
+            - '@university.aiassistant.ai_client'
+            - '@university.aiassistant.rate_limiter'
+
     university.aiassistant.listener:
         class: university\aiassistant\event\main_listener
+        arguments:
+            - '@controller.helper'
+            - '@template'
+            - '@user'
+            - '@auth'
         tags:
             - { name: event.listener }

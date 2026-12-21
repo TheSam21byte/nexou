@@ -1,0 +1,51 @@
+{% INCLUDE 'overall_header.html' %}
+
+<div class="panel nexou-ai-panel">
+    <div class="inner">
+        <h2>{{ lang('UNIVERSITY_AIASSISTANT_CHAT_TITLE') }}</h2>
+        <p>{{ lang('UNIVERSITY_AIASSISTANT_CHAT_INTRO') }}</p>
+
+        <div class="nexou-ai-notice" role="note">
+            {{ lang('UNIVERSITY_AIASSISTANT_PRIVACY_NOTICE') }}
+        </div>
+
+        {% if AIASSISTANT_ERROR %}
+            <div class="error nexou-ai-error" role="alert">
+                {{ AIASSISTANT_ERROR }}
+            </div>
+        {% endif %}
+
+        <form method="post" action="{{ U_AIASSISTANT_CHAT_ACTION }}" class="nexou-ai-form">
+            <fieldset>
+                <label for="ai_message"><strong>{{ lang('UNIVERSITY_AIASSISTANT_PROMPT_LABEL') }}</strong></label>
+                <textarea
+                    id="ai_message"
+                    name="ai_message"
+                    rows="5"
+                    maxlength="3500"
+                    class="inputbox nexou-ai-textarea"
+                    placeholder="{{ lang('UNIVERSITY_AIASSISTANT_PROMPT_PLACEHOLDER') }}"
+                    required
+                >{{ AIASSISTANT_PROMPT_INPUT }}</textarea>
+            </fieldset>
+            <fieldset class="submit-buttons">
+                <input type="submit" name="submit" value="{{ lang('UNIVERSITY_AIASSISTANT_SUBMIT') }}" class="button1" />
+                {{ S_FORM_TOKEN }}
+            </fieldset>
+        </form>
+
+        {% if AIASSISTANT_ANSWER %}
+            <div class="nexou-ai-result" aria-live="polite">
+                <div class="nexou-ai-result-header">
+                    <h3>{{ lang('UNIVERSITY_AIASSISTANT_ANSWER_HEADING') }}</h3>
+                    {% if AIASSISTANT_PROVIDER %}
+                        <span class="nexou-ai-badge">{{ AIASSISTANT_PROVIDER }}</span>
+                    {% endif %}
+                </div>
+                <div class="nexou-ai-answer">{{ AIASSISTANT_ANSWER|nl2br }}</div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}

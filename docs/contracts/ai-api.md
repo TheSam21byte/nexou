@@ -9,7 +9,10 @@
 2. **Autenticación interna:** todos los endpoints bajo `/api/v1/*` exigen el header `X-Internal-Token`. Si `AI_INTERNAL_TOKEN` no está configurado en el servidor, el servicio falla cerrado con HTTP `503`.
 3. **Contenido no confiable:** los textos del foro/wiki se tratan como datos no confiables frente a inyección de instrucciones.
 4. **Sin publicación automática:** todas las respuestas incluyen `"auto_publish": false`. El usuario revisa y publica manualmente desde phpBB.
-5. **Proveedores en Fase 0:** `AI_PROVIDER=mock` está implementado y activo por defecto. `gemini` y `ollama` existen únicamente como interfaces/adaptadores reservados y devuelven HTTP `501` si se invocan en Fase 0.
+5. **Proveedores soportados:**
+   - `AI_PROVIDER=mock`: activo por defecto para desarrollo local y CI sin claves ni internet.
+   - `AI_PROVIDER=gemini`: implementado mediante el SDK oficial `google-genai` (requiere `GEMINI_API_KEY` válida en `.env` del servidor; nunca se expone al frontend).
+   - `AI_PROVIDER=ollama`: reservado como adaptador opcional (`501` si se selecciona).
 
 ## 2. Endpoints de salud (sin token y sin invocar modelos)
 
@@ -128,9 +131,10 @@ Header obligatorio: `X-Internal-Token: <AI_INTERNAL_TOKEN>`
 | --- | --- | --- |
 | `401` | `UNAUTHORIZED` | Header `X-Internal-Token` faltante o inválido |
 | `422` | `INPUT_TOO_LARGE` / validación Pydantic | Entrada inválida o supera `AI_MAX_INPUT_CHARS` |
-| `501` | `PROVIDER_NOT_IMPLEMENTED` | Proveedor `gemini` u `ollama` seleccionado antes de su implementación |
-| `502` | `PROVIDER_ERROR` | Error de ejecución del proveedor IA |
-| `503` | `AUTH_NOT_CONFIGURED` | `AI_INTERNAL_TOKEN` vacío en servidor |
+| `429` | `PROVIDER_RATE_LIMIT` | Límite de cuota o frecuencia alcanzado en Gemini |
+| `501` | `PROVIDER_NOT_IMPLEMENTED` | Proveedor reservado (`ollama`) seleccionado antes de su implementación |
+| `502` | `PROVIDER_ERROR` | Error de ejecución o respuesta inválida del proveedor IA |
+| `503` | `AUTH_NOT_CONFIGURED` / `PROVIDER_NOT_CONFIGURED` | `AI_INTERNAL_TOKEN` o `GEMINI_API_KEY` ausentes en servidor |
 | `504` | `PROVIDER_TIMEOUT` | Tiempo límite `AI_REQUEST_TIMEOUT_SECONDS` excedido |
 
 ## 5. Especificación OpenAPI
