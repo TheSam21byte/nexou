@@ -1,0 +1,418 @@
+/*  NexoU — Listas de temas y página de foro (viewforum.php) · Fase 5
+    Importado desde stylesheet.css (se carga ANTES que el resto de stylesheet.css):
+    las reglas de página van bajo .section-viewforum y las de iconografía bajo
+    ul.topiclist, con especificidad suficiente para ganar a las reglas generales.
+    Plantilla: template/viewforum_body.html (prosilver + descripción visible).
+*/
+
+/* ==========================================================================
+   1. Iconografía de estado (todas las listas: foro, búsqueda, UCP, MCP)
+   Tipo por glifo (tema, popular, fijado, anuncio, movido) y estado por color:
+   sin leer = terracota, leído = arena. Insignias: candado (bloqueado) y
+   punto (has participado, *_mine). Sustituye los GIF azules de prosilver.
+   ========================================================================== */
+/* Geometría del icono de estado (por defecto, la de prosilver: 32px a 10px, centrado).
+   Cada contexto que cambia el icono cambia estas variables y las insignias se recolocan solas. */
+ul.topiclist dl.row-item {
+	position: relative;
+	--nx-icon-x: 10px;
+	--nx-icon-size: 32px;
+	--nx-icon-cy: 50%; /* centro vertical del icono */
+}
+
+ul.topiclist dl.row-item[class*="topic_read"],
+ul.topiclist dl.row-item.pm_read {
+	background-image: url("images/topic-topic-read.svg");
+}
+
+ul.topiclist dl.row-item[class*="topic_unread"],
+ul.topiclist dl.row-item.pm_unread {
+	background-image: url("images/topic-topic-unread.svg");
+}
+
+ul.topiclist dl.row-item[class*="topic_read_hot"] {
+	background-image: url("images/topic-hot-read.svg");
+}
+
+ul.topiclist dl.row-item[class*="topic_unread_hot"] {
+	background-image: url("images/topic-hot-unread.svg");
+}
+
+ul.topiclist dl.row-item[class*="sticky_read"] {
+	background-image: url("images/topic-sticky-read.svg");
+}
+
+ul.topiclist dl.row-item[class*="sticky_unread"] {
+	background-image: url("images/topic-sticky-unread.svg");
+}
+
+ul.topiclist dl.row-item[class*="announce_read"],
+ul.topiclist dl.row-item[class*="global_read"] {
+	background-image: url("images/topic-announce-read.svg");
+}
+
+ul.topiclist dl.row-item[class*="announce_unread"],
+ul.topiclist dl.row-item[class*="global_unread"] {
+	background-image: url("images/topic-announce-unread.svg");
+}
+
+ul.topiclist dl.row-item.topic_moved {
+	background-image: url("images/topic-moved.svg");
+}
+
+/* Foros y subforos fuera de la portada (la portada tiene sus propias reglas) */
+ul.topiclist dl.row-item.forum_read,
+ul.topiclist dl.row-item.forum_read_subforum {
+	background-image: url("images/forum-read.svg");
+}
+
+ul.topiclist dl.row-item.forum_unread,
+ul.topiclist dl.row-item.forum_unread_subforum {
+	background-image: url("images/forum-unread.svg");
+}
+
+ul.topiclist dl.row-item.forum_read_locked {
+	background-image: url("images/forum-read-locked.svg");
+}
+
+ul.topiclist dl.row-item.forum_unread_locked {
+	background-image: url("images/forum-unread-locked.svg");
+}
+
+ul.topiclist dl.row-item.forum_link {
+	background-image: url("images/forum-link.svg");
+}
+
+/* Insignias sobre el icono: candado abajo a la derecha, punto arriba a la derecha.
+   Solo temas (los foros bloqueados ya llevan el candado en su propio icono) y solo LTR
+   (en RTL bidi.css lleva el icono a la derecha). */
+.ltr ul.topiclist dl.row-item[class*="_locked"]:not([class*="forum_"]) > dt::before,
+.ltr ul.topiclist dl.row-item[class*="_mine"] > dt::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.ltr ul.topiclist dl.row-item[class*="_locked"]:not([class*="forum_"]) > dt::before {
+	left: calc(var(--nx-icon-x) + var(--nx-icon-size) - 12px);
+	top: calc(var(--nx-icon-cy) + var(--nx-icon-size) / 2 - 14px);
+	width: 16px;
+	height: 16px;
+	background-image: url("images/badge-locked.svg");
+}
+
+.ltr ul.topiclist dl.row-item[class*="_mine"] > dt::after {
+	left: calc(var(--nx-icon-x) + var(--nx-icon-size) - 10px);
+	top: calc(var(--nx-icon-cy) - var(--nx-icon-size) / 2 - 2px);
+	width: 12px;
+	height: 12px;
+	background-image: url("images/badge-mine.svg");
+}
+
+/* ==========================================================================
+   2. Cabecera del foro: nombre, descripción, moderadores, normas
+   ========================================================================== */
+.section-viewforum h2.forum-title {
+	margin: var(--nx-esp-3) 0 var(--nx-esp-1);
+	font-size: clamp(24px, 2.4vw, 32px);
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 1.15;
+}
+
+.section-viewforum h2.forum-title a {
+	color: var(--nx-carbon);
+	text-decoration: none;
+}
+
+.section-viewforum h2.forum-title a:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+.section-viewforum .nx-forum-meta {
+	margin-bottom: var(--nx-esp-4);
+	color: var(--nx-texto-secundario);
+}
+
+.section-viewforum .nx-forum-desc {
+	max-width: 70ch;
+	font-size: 1.4em;
+	line-height: 1.5;
+}
+
+.section-viewforum .nx-forum-meta p {
+	margin: var(--nx-esp-2) 0 0;
+	font-size: 1.1em;
+}
+
+.section-viewforum .nx-forum-meta p strong {
+	color: var(--nx-carbon);
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Barra de acciones: nuevo tema (principal), búsqueda en el foro, paginación
+   ========================================================================== */
+/* Compartido con la vista de tema (.section-viewtopic). El tamaño de 12px es global (stylesheet.css). */
+.section-viewforum .action-bar,
+.section-viewtopic .action-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--nx-esp-2);
+	margin: var(--nx-esp-3) 0;
+}
+
+.section-viewforum .action-bar > *,
+.section-viewtopic .action-bar > * {
+	float: none;
+	margin: 0;
+}
+
+.section-viewforum .action-bar > .pagination,
+.section-viewtopic .action-bar > .pagination {
+	margin-left: auto;
+}
+
+/* Acción principal: "Nuevo tema" en el foro y "Responder" en el tema (bloqueados: estilo neutro) */
+.section-viewforum .action-bar a.button[href*="mode=post"]:not(:has(.fa-lock)),
+.section-viewtopic .action-bar a.button[href*="mode=reply"]:not(:has(.fa-lock)) {
+	background-color: var(--nx-terracota);
+	border-color: var(--nx-terracota);
+	color: var(--nx-carbon);
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 var(--nx-esp-4);
+	min-height: 34px;
+}
+
+.section-viewforum .action-bar a.button[href*="mode=post"]:not(:has(.fa-lock)):hover,
+.section-viewtopic .action-bar a.button[href*="mode=reply"]:not(:has(.fa-lock)):hover {
+	background-color: var(--nx-terracota-hover);
+	border-color: var(--nx-carbon);
+}
+
+.section-viewforum .action-bar a.button[href*="mode=post"]:not(:has(.fa-lock)) .icon,
+.section-viewtopic .action-bar a.button[href*="mode=reply"]:not(:has(.fa-lock)) .icon {
+	color: var(--nx-carbon);
+}
+
+/* Paginación (compartida con la vista de tema) */
+.section-viewforum .pagination,
+.section-viewtopic .pagination {
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+}
+
+.section-viewforum .pagination li a,
+.section-viewforum .pagination li span,
+.section-viewtopic .pagination li a,
+.section-viewtopic .pagination li span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 28px;
+	padding: 0 6px;
+	box-sizing: border-box;
+	font-weight: 600;
+}
+
+/* Filtros nativos (Mostrar / Ordenar) dentro del desplegable sort-tools */
+.section-viewforum .sort-tools .dropdown-contents fieldset,
+.section-viewtopic .sort-tools .dropdown-contents fieldset {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--nx-esp-2);
+	padding: var(--nx-esp-2);
+}
+
+.section-viewforum .sort-tools .dropdown-contents label,
+.section-viewtopic .sort-tools .dropdown-contents label {
+	color: var(--nx-carbon);
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   4. Lista de temas
+   ========================================================================== */
+.section-viewforum .forumbg {
+	margin-bottom: var(--nx-esp-4);
+}
+
+.section-viewforum .forumbg li.header dl.row-item {
+	padding: var(--nx-esp-1) 0;
+}
+
+.section-viewforum .forumbg li.header dt .list-inner {
+	padding-left: var(--nx-esp-4);
+	font-family: var(--nx-font-titulos);
+	font-size: 1.15em;
+	font-weight: 700;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.section-viewforum .forumbg li.header dd {
+	color: var(--nx-texto-sobre-oscuro);
+	font-size: 1em;
+	letter-spacing: 0.08em;
+}
+
+/* Sin zebra: todas las filas blancas; fijados y anuncios con tinte marfil */
+.section-viewforum ul.topics li.row.bg1,
+.section-viewforum ul.topics li.row.bg2 {
+	background-color: var(--nx-superficie);
+}
+
+.section-viewforum ul.topics li.row.sticky,
+.section-viewforum ul.topics li.row.announce,
+.section-viewforum ul.topics li.row.global-announce {
+	background-color: var(--nx-marfil);
+}
+
+.section-viewforum ul.topics li.row:hover {
+	background-color: var(--nx-fila-hover);
+}
+
+.section-viewforum ul.topics li.row.reported {
+	background-color: var(--nx-terracota-tenue);
+}
+
+.section-viewforum ul.topiclist li.row dl.row-item {
+	--nx-icon-x: 14px;
+	--nx-icon-size: 36px;
+	background-position: var(--nx-icon-x) 50%;
+	background-size: var(--nx-icon-size);
+}
+
+.section-viewforum ul.topiclist li.row dl.row-item dt .list-inner {
+	padding: var(--nx-esp-3) var(--nx-esp-3) var(--nx-esp-3) 64px;
+	line-height: 1.45;
+}
+
+.section-viewforum ul.topiclist dl a.row-item-link {
+	width: 36px;
+	height: 36px;
+	margin-top: -18px;
+	margin-left: 14px;
+	border-radius: 50%;
+}
+
+.section-viewforum a.topictitle {
+	color: var(--nx-carbon);
+	font-size: 1.3em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.section-viewforum a.topictitle:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+/* Sin leer: título más pesado; bloqueado: título atenuado */
+.section-viewforum dl.row-item[class*="_unread"] a.topictitle {
+	font-weight: 800;
+}
+
+.section-viewforum dl.row-item[class*="_locked"] a.topictitle {
+	color: var(--nx-texto-secundario);
+}
+
+.section-viewforum ul.topiclist a.unread .icon {
+	color: var(--nx-terracota-oscuro);
+}
+
+.section-viewforum .topic-poster {
+	margin-top: 2px;
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+}
+
+.section-viewforum .topic-poster .icon,
+.section-viewforum ul.topiclist dd.lastpost .icon {
+	color: var(--nx-texto-secundario);
+}
+
+/* Contadores: respuestas y visitas */
+.section-viewforum ul.topics dd.posts,
+.section-viewforum ul.topics dd.views {
+	padding-top: var(--nx-esp-4);
+	color: var(--nx-carbon);
+	font-family: var(--nx-font-titulos);
+	font-size: 1.25em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+}
+
+.section-viewforum ul.topics dd.lastpost {
+	padding-top: var(--nx-esp-3);
+	padding-left: var(--nx-esp-3);
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	line-height: 1.5;
+}
+
+.section-viewforum ul.topics dd.lastpost time {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Paginación dentro de la fila de un tema largo */
+.section-viewforum ul.topiclist .list-inner .pagination {
+	margin-top: var(--nx-esp-1);
+}
+
+/* Lista de subforos dentro del foro */
+.section-viewforum ul.forums li.row dl.row-item {
+	background-position: 14px 50%;
+	background-size: 36px;
+}
+
+.section-viewforum ul.forums li.row dl.row-item dt .list-inner {
+	padding: var(--nx-esp-3) var(--nx-esp-3) var(--nx-esp-3) 64px;
+}
+
+.section-viewforum ul.forums a.forumtitle {
+	font-size: 1.25em;
+}
+
+/* Foro vacío: aviso nativo */
+.section-viewforum .panel strong {
+	color: var(--nx-carbon);
+}
+
+/* ==========================================================================
+   5. Móvil (≤ 700px)
+   ========================================================================== */
+@media (max-width: 700px) {
+	.section-viewforum .action-bar > .pagination {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.section-viewforum ul.topiclist li.row dl.row-item {
+		--nx-icon-x: 10px;
+		--nx-icon-size: 32px;
+		--nx-icon-cy: 30px; /* icono arriba (14px) en lugar de centrado */
+		background-position: var(--nx-icon-x) 14px;
+		background-size: var(--nx-icon-size);
+	}
+
+	.section-viewforum ul.topiclist li.row dl.row-item dt .list-inner {
+		padding-left: 54px;
+	}
+
+	.section-viewforum ul.topiclist dl a.row-item-link {
+		top: 14px;
+		width: 32px;
+		height: 32px;
+		margin: 0 0 0 10px;
+	}
+
+}
