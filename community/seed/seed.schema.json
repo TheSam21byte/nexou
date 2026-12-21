@@ -1,65 +1,302 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NexoU Community Seed Format",
-  "description": "Formato declarativo, reproducible e idempotente para categorías, subforos, grupos y campos de perfil iniciales (E3).",
+  "title": "NexoU Community Seed 1.1",
   "type": "object",
-  "required": ["schema_version", "categories", "groups", "profile_fields"],
+  "required": [
+    "schema_version",
+    "categories",
+    "groups",
+    "profile_fields",
+    "permissions",
+    "demo"
+  ],
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+$"
+      "const": "1.1"
     },
     "categories": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["slug", "name", "description", "forums"],
+        "required": [
+          "slug",
+          "name",
+          "description",
+          "forums"
+        ],
         "additionalProperties": false,
         "properties": {
-          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-          "description": { "type": "string", "maxLength": 500 },
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 500
+          },
           "forums": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["slug", "name", "description"],
+              "required": [
+                "slug",
+                "name",
+                "description"
+              ],
               "additionalProperties": false,
               "properties": {
-                "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-                "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-                "description": { "type": "string", "maxLength": 500 }
+                "slug": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                }
               }
-            }
+            },
+            "minItems": 1
           }
         }
-      }
+      },
+      "minItems": 1
     },
     "groups": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["slug", "name", "role_template"],
+        "required": [
+          "slug",
+          "name",
+          "role_template"
+        ],
         "additionalProperties": false,
         "properties": {
-          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
-          "role_template": { "type": "string", "minLength": 1, "maxLength": 80 }
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "role_template": {
+            "enum": [
+              "ROLE_FORUM_STANDARD",
+              "ROLE_MOD_STANDARD",
+              "ROLE_MOD_FULL"
+            ]
+          }
         }
-      }
+      },
+      "minItems": 1
     },
     "profile_fields": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["key", "label", "type", "required"],
+        "required": [
+          "key",
+          "label",
+          "type",
+          "required"
+        ],
         "additionalProperties": false,
         "properties": {
-          "key": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-          "label": { "type": "string", "minLength": 1, "maxLength": 120 },
-          "type": { "type": "string", "enum": ["string", "dropdown", "int", "bool"] },
-          "required": { "type": "boolean" }
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 17,
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "type": {
+            "enum": [
+              "string",
+              "dropdown"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "dropdown"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "choices"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "choices"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "guest_role",
+        "registered_role",
+        "category_role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "guest_role": {
+          "const": "ROLE_FORUM_READONLY"
+        },
+        "registered_role": {
+          "const": "ROLE_FORUM_STANDARD"
+        },
+        "category_role": {
+          "const": "ROLE_FORUM_READONLY"
+        }
+      }
+    },
+    "demo": {
+      "type": "object",
+      "required": [
+        "users",
+        "topics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "users": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "username",
+              "display_name",
+              "email",
+              "group",
+              "profile"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "username": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30,
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "display_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "pattern": "^[^@]+@example\\.invalid$"
+              },
+              "group": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "profile": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              }
+            }
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slug",
+              "forum",
+              "author",
+              "title",
+              "body"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "slug": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "forum": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30,
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000
+              }
+            }
+          }
         }
       }
     }

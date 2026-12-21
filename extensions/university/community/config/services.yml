@@ -1,0 +1,58 @@
+services:
+    university.community.loader:
+        class: university\community\service\seed_loader
+
+    university.community.validator:
+        class: university\community\service\seed_validator
+
+    university.community.registry:
+        class: university\community\service\registry
+        arguments:
+            - '@dbal.conn'
+            - '%core.table_prefix%nexou_community_map'
+
+    university.community.forums:
+        class: university\community\service\forum_manager
+        arguments:
+            - '@university.community.registry'
+
+    university.community.groups:
+        class: university\community\service\group_manager
+        arguments:
+            - '@university.community.registry'
+
+    university.community.profiles:
+        class: university\community\service\profile_manager
+
+    university.community.permissions:
+        class: university\community\service\permission_manager
+
+    university.community.demo:
+        class: university\community\service\demo_manager
+        arguments:
+            - '@university.community.registry'
+            - '@university.community.profiles'
+
+    university.community.policy:
+        class: university\community\service\policy_manager
+
+    university.community.command:
+        class: university\community\command\community
+        arguments:
+            - '@user'
+            - '@university.community.loader'
+            - '@university.community.validator'
+            - '@university.community.registry'
+            - '@university.community.forums'
+            - '@university.community.groups'
+            - '@university.community.profiles'
+            - '@university.community.permissions'
+            - '@university.community.policy'
+            - '@university.community.demo'
+        tags:
+            - { name: console.command }
+
+    university.community.listener:
+        class: university\community\event\listener
+        tags:
+            - { name: event.listener }
