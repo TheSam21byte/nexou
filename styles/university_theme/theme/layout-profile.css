@@ -1,0 +1,328 @@
+/*  NexoU — Perfil público, listado de miembros, equipo y contacto (memberlist.php) · Fase 7
+    Importado desde stylesheet.css (se carga ANTES que el resto de stylesheet.css):
+    todas las reglas van bajo .section-memberlist. Sin plantillas sobrescritas
+    (memberlist_view, memberlist_body, memberlist_search, memberlist_email son las de prosilver):
+    los enlaces de contacto, amistad y moderación solo existen si los permisos los generan.
+*/
+
+/* ==========================================================================
+   1. Título de página
+   ========================================================================== */
+.section-memberlist h2.memberlist-title,
+.section-memberlist #page-body > h2 {
+	margin: var(--nx-esp-3) 0 var(--nx-esp-4);
+	color: var(--nx-carbon);
+	font-size: clamp(22px, 2.4vw, 30px);
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+}
+
+/* Listas de definición (datos del perfil y estadísticas): rejilla etiqueta / valor.
+   También en el resumen del UCP ("Tus datos"): mismo componente. */
+.section-memberlist dl.details,
+.section-ucp #cp-main dl.details {
+	display: grid;
+	grid-template-columns: minmax(8em, max-content) minmax(0, 1fr);
+	gap: var(--nx-esp-2) var(--nx-esp-4);
+	margin: 0;
+	font-size: 1.2em;
+	line-height: 1.45;
+}
+
+.section-memberlist dl.details dt,
+.section-memberlist dl.details dd,
+.section-ucp #cp-main dl.details dt,
+.section-ucp #cp-main dl.details dd {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+
+.section-memberlist dl.details dt,
+.section-ucp #cp-main dl.details dt {
+	color: var(--nx-texto-secundario);
+	font-weight: 600;
+}
+
+.section-memberlist dl.details dd,
+.section-ucp #cp-main dl.details dd {
+	color: var(--nx-carbon);
+	overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   2. Perfil público (memberlist_view.html · form#viewprofile)
+   ========================================================================== */
+.section-memberlist form#viewprofile > .panel {
+	margin-bottom: var(--nx-esp-4);
+	padding: var(--nx-esp-5) var(--nx-esp-6);
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+}
+
+/* Cabecera del perfil: avatar + rango a la izquierda, datos a la derecha */
+.section-memberlist form#viewprofile > .panel:first-child > .inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--nx-esp-5);
+}
+
+.section-memberlist form#viewprofile > .panel:first-child > .inner::after {
+	display: none;
+}
+
+.section-memberlist form#viewprofile .left-box {
+	float: none;
+	margin: 0;
+}
+
+.section-memberlist form#viewprofile .avatar-rank-container {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--nx-esp-2);
+	width: auto;
+}
+
+.section-memberlist form#viewprofile .profile-avatar img {
+	width: 112px;
+	height: 112px;
+	max-width: none;
+	box-sizing: border-box; /* 112px en total, incluido el borde */
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid var(--nx-marfil);
+	outline: 1px solid var(--nx-borde);
+}
+
+.section-memberlist form#viewprofile .avatar-rank-container dd {
+	margin: 0;
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	font-weight: 600;
+}
+
+.section-memberlist form#viewprofile .profile-details {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+/* El nombre de usuario es el titular de la tarjeta (conserva el color de su grupo) */
+.section-memberlist form#viewprofile .profile-details > dd:first-of-type > span:first-of-type {
+	font-family: var(--nx-font-titulos);
+	font-size: 1.6em;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.section-memberlist form#viewprofile .profile-details > dd:first-of-type {
+	align-self: center;
+}
+
+/* Acciones de amistad (Añadir/Quitar amigo o ignorado) como botones discretos */
+.section-memberlist form#viewprofile dd.zebra a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 var(--nx-esp-3);
+	border: 1px solid var(--nx-borde-fuerte);
+	border-radius: var(--nx-radio-md);
+	color: var(--nx-carbon);
+	text-decoration: none;
+}
+
+.section-memberlist form#viewprofile dd.zebra a:hover {
+	background-color: var(--nx-fila-hover);
+	border-color: var(--nx-carbon);
+}
+
+/* Contacto y estadísticas en dos columnas */
+.section-memberlist form#viewprofile > .panel.bg2 > .inner {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--nx-esp-6);
+}
+
+.section-memberlist form#viewprofile > .panel.bg2 > .inner::after {
+	display: none;
+}
+
+.section-memberlist form#viewprofile .column1,
+.section-memberlist form#viewprofile .column2 {
+	float: none;
+	width: auto;
+	margin: 0;
+}
+
+.section-memberlist form#viewprofile h3 {
+	margin: 0 0 var(--nx-esp-3);
+	padding: 0 0 var(--nx-esp-2);
+	border-bottom: 1px solid var(--nx-borde-suave);
+	color: var(--nx-carbon);
+	font-size: 1.3em;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Contacto: cada canal disponible (correo, MP, campos de contacto) como botón */
+.section-memberlist form#viewprofile .column1 dl.details dd a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 34px;
+	padding: 0 var(--nx-esp-3);
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde-fuerte);
+	border-radius: var(--nx-radio-md);
+	color: var(--nx-carbon);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.section-memberlist form#viewprofile .column1 dl.details dd a:hover {
+	background-color: var(--nx-fila-hover);
+	border-color: var(--nx-carbon);
+}
+
+/* Mensaje privado: el canal principal */
+.section-memberlist form#viewprofile .column1 dl.details dd a[href*="mode=compose"] {
+	background-color: var(--nx-terracota);
+	border-color: var(--nx-terracota);
+	color: var(--nx-carbon);
+	font-weight: 700;
+}
+
+.section-memberlist form#viewprofile .column1 dl.details dd a[href*="mode=compose"]:hover {
+	background-color: var(--nx-terracota-hover);
+	border-color: var(--nx-carbon);
+}
+
+/* Firma */
+.section-memberlist form#viewprofile .signature.standalone {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--nx-texto);
+	font-size: 1.2em;
+	line-height: 1.55;
+}
+
+/* ==========================================================================
+   3. Listado de miembros, equipo y búsqueda de usuarios
+   ========================================================================== */
+.section-memberlist .forumbg-table {
+	margin-bottom: var(--nx-esp-4);
+}
+
+.section-memberlist table.table1 thead th {
+	padding: 10px var(--nx-esp-3);
+	color: var(--nx-marfil);
+	font-family: var(--nx-font-texto);
+	font-size: 1em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.section-memberlist table.table1 thead th a {
+	color: var(--nx-marfil);
+}
+
+.section-memberlist table.table1 tbody td {
+	padding: var(--nx-esp-3);
+	color: var(--nx-texto);
+	font-size: 1.15em;
+	vertical-align: middle;
+}
+
+/* La celda del nombre no tiene clase en memberlist_body.html (solo el th): primera columna */
+.section-memberlist table.table1 tbody td:first-child a.username,
+.section-memberlist table.table1 tbody td:first-child a.username-coloured {
+	font-family: var(--nx-font-titulos);
+	font-weight: 700;
+}
+
+.section-memberlist table.table1 tbody td:first-child a.username {
+	color: var(--nx-carbon);
+}
+
+/* Mensajes, fecha de alta y última actividad (estas dos sin clase en la plantilla) */
+.section-memberlist table.table1 tbody td.posts,
+.section-memberlist table.table1 tbody td:not(:first-child):not(.info) {
+	font-variant-numeric: tabular-nums;
+}
+
+.section-memberlist table.table1 tbody td span.rank-img {
+	color: var(--nx-texto-secundario);
+	font-size: 0.9em;
+}
+
+/* Búsqueda de miembros (memberlist_search.html) */
+.section-memberlist .member-search.panel,
+.section-memberlist form#search_memberlist .panel {
+	padding: var(--nx-esp-5);
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+}
+
+.section-memberlist fieldset dt label {
+	color: var(--nx-carbon);
+	font-weight: 600;
+}
+
+.section-memberlist .inputbox,
+.section-memberlist fieldset select {
+	min-height: 34px;
+	font-size: 1.1em;
+}
+
+/* Contacto con la administración / correo a un miembro (memberlist_email.html) */
+.section-memberlist form#post .panel {
+	padding: var(--nx-esp-5) var(--nx-esp-6);
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+}
+
+.section-memberlist form#post fieldset.submit-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--nx-esp-2);
+}
+
+/* ==========================================================================
+   4. Móvil (≤ 700px)
+   ========================================================================== */
+@media (max-width: 700px) {
+	.section-memberlist form#viewprofile > .panel,
+	.section-memberlist form#post .panel {
+		padding: var(--nx-esp-4);
+	}
+
+	.section-memberlist form#viewprofile > .panel:first-child > .inner {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.section-memberlist form#viewprofile > .panel.bg2 > .inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--nx-esp-5);
+	}
+
+	.section-memberlist dl.details,
+	.section-ucp #cp-main dl.details {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2px;
+	}
+
+	.section-memberlist dl.details dd,
+	.section-ucp #cp-main dl.details dd {
+		margin-bottom: var(--nx-esp-2);
+	}
+}

@@ -1,0 +1,346 @@
+/*  NexoU — Editor de mensajes (posting.php: nuevo tema, respuesta, edición) · Fase 5
+    Importado desde stylesheet.css (se carga ANTES que el resto de stylesheet.css):
+    todas las reglas van bajo .section-posting. Fase 7: las reglas propias del editor (barra BBCode,
+    texto, asunto, emoticonos, envío) llevan además el selector gemelo .section-ucp #postform para
+    reutilizarlas en la redacción de MP y la edición de firma del UCP, sin duplicar declaraciones. Sin plantillas sobrescritas: el formulario,
+    sus ids (postform, subject, message, format-buttons…) y la lógica de editor.js son los
+    de prosilver.
+*/
+
+/* ==========================================================================
+   1. Contenedor y título
+   ========================================================================== */
+.section-posting h2 {
+	margin: var(--nx-esp-3) 0 var(--nx-esp-3);
+	font-size: clamp(22px, 2.2vw, 28px);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.section-posting h2 a {
+	color: var(--nx-carbon);
+	text-decoration: none;
+}
+
+/* Misma tarjeta: caja del editor, pestañas de opciones y vista previa / revisión del tema (.post) */
+.section-posting #postingbox,
+.section-posting .panel.bg3,
+.section-posting .post,
+.section-ucp #postform #postingbox {
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+	padding: var(--nx-esp-4) var(--nx-esp-5);
+}
+
+.section-posting #postingbox h3,
+.section-ucp #postform #postingbox h3 {
+	margin-top: 0;
+	font-size: 1.2em;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Los fieldset tienen min-width: min-content por defecto; el asunto (size="45") y el
+   textarea (cols="76") fijaban un mínimo de ~495px y desbordaban en móvil. */
+.section-posting fieldset,
+.section-ucp #postform fieldset {
+	min-width: 0;
+}
+
+/* ==========================================================================
+   2. Campos: asunto y etiquetas
+   ========================================================================== */
+.section-posting fieldset.fields1 dt label {
+	color: var(--nx-carbon);
+	font-weight: 600;
+}
+
+.section-posting fieldset.fields1 dd label {
+	color: var(--nx-texto);
+}
+
+/* prosilver: .autowidth { width: auto !important } (ancho de size="45"); se limita al contenedor */
+.section-posting #subject,
+.section-ucp #postform #subject {
+	max-width: 100%;
+	box-sizing: border-box;
+	height: 40px;
+	padding: 0 var(--nx-esp-3);
+	font-family: var(--nx-font-titulos);
+	font-size: 1.35em;
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Barra BBCode + área de texto como un solo control
+   ========================================================================== */
+.section-posting #format-buttons,
+.section-ucp #postform #format-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	width: 80%; /* mismo ancho que .message-box de prosilver: barra y texto forman un solo control */
+	box-sizing: border-box;
+	margin: var(--nx-esp-3) 0 0;
+	padding: var(--nx-esp-1);
+	background-color: var(--nx-marfil);
+	border: 1px solid var(--nx-borde-fuerte);
+	border-bottom: 0;
+	border-radius: var(--nx-radio-md) var(--nx-radio-md) 0 0;
+}
+
+.section-posting #format-buttons .button,
+.section-ucp #postform #format-buttons .button {
+	float: none;
+	min-width: 32px;
+	min-height: 32px;
+	margin: 0;
+	padding: 0 6px;
+	background-color: transparent;
+	border-color: transparent;
+	border-radius: var(--nx-radio-sm);
+	box-shadow: none;
+}
+
+.section-posting #format-buttons .button .icon,
+.section-ucp #postform #format-buttons .button .icon {
+	color: var(--nx-carbon);
+}
+
+.section-posting #format-buttons .button:hover,
+.section-posting #format-buttons .button:focus-visible,
+.section-ucp #postform #format-buttons .button:hover,
+.section-ucp #postform #format-buttons .button:focus-visible {
+	background-color: var(--nx-superficie);
+	border-color: var(--nx-borde);
+}
+
+.section-posting #format-buttons .button:hover .icon,
+.section-ucp #postform #format-buttons .button:hover .icon {
+	color: var(--nx-terracota-oscuro);
+}
+
+.section-posting #format-buttons select,
+.section-ucp #postform #format-buttons select {
+	height: 32px;
+	margin: 0 2px;
+	padding: 0 6px;
+	border-color: var(--nx-borde);
+	font-size: 1.05em;
+}
+
+/* BBCodes personalizados del ACP: button.button-secondary con texto */
+.section-posting #format-buttons .button.button-secondary,
+.section-ucp #postform #format-buttons .button.button-secondary {
+	color: var(--nx-carbon);
+	font-weight: 600;
+}
+
+.section-posting #message-box textarea#message,
+.section-posting #message-box textarea,
+.section-ucp #postform #message-box textarea#message,
+.section-ucp #postform #message-box textarea {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 320px;
+	padding: var(--nx-esp-3) var(--nx-esp-4);
+	border-color: var(--nx-borde-fuerte);
+	border-radius: 0 0 var(--nx-radio-md) var(--nx-radio-md);
+	color: var(--nx-carbon);
+	font-family: var(--nx-font-texto);
+	font-size: 1.35em;
+	line-height: 1.6;
+	/* prosilver: transition all .5s (el anillo de foco tardaba medio segundo) */
+	transition-duration: 120ms, 1ms;
+}
+
+/* Paleta de color de BBCode */
+.section-posting #colour_palette,
+.section-ucp #postform #colour_palette {
+	margin-bottom: var(--nx-esp-2);
+}
+
+/* Emoticonos */
+.section-posting #smiley-box,
+.section-ucp #postform #smiley-box {
+	color: var(--nx-texto-secundario);
+}
+
+.section-posting #smiley-box strong,
+.section-ucp #postform #smiley-box strong {
+	color: var(--nx-carbon);
+	font-family: var(--nx-font-titulos);
+}
+
+.section-posting #smiley-box img,
+.section-ucp #postform #smiley-box img {
+	margin: 2px;
+	padding: 2px;
+	border-radius: var(--nx-radio-sm);
+}
+
+.section-posting #smiley-box a:hover img,
+.section-ucp #postform #smiley-box a:hover img {
+	background-color: var(--nx-fila-hover);
+}
+
+.section-posting #smiley-box hr,
+.section-ucp #postform #smiley-box hr {
+	border-top-color: var(--nx-borde-suave);
+}
+
+/* ==========================================================================
+   4. Envío: "Enviar" destaca; vista previa y borradores son secundarios
+   ========================================================================== */
+.section-posting fieldset.submit-buttons,
+.section-ucp #postform fieldset.submit-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: var(--nx-esp-2);
+	padding: var(--nx-esp-1) 0;
+}
+
+.section-posting fieldset.submit-buttons input,
+.section-ucp #postform fieldset.submit-buttons input {
+	min-height: 38px;
+	margin: 0;
+	padding: 0 var(--nx-esp-4);
+	font-size: 1.15em;
+}
+
+/* prosilver marca vista previa con button1: aquí pasa a secundario */
+.section-posting fieldset.submit-buttons input.button1[name="preview"],
+.section-ucp #postform fieldset.submit-buttons input.button1[name="preview"] {
+	background-color: var(--nx-superficie);
+	border-color: var(--nx-borde-fuerte);
+	font-weight: 600;
+}
+
+.section-posting fieldset.submit-buttons input.button1[name="preview"]:hover,
+.section-ucp #postform fieldset.submit-buttons input.button1[name="preview"]:hover {
+	background-color: var(--nx-fila-hover);
+	border-color: var(--nx-carbon);
+}
+
+.section-posting fieldset.submit-buttons input.default-submit-action,
+.section-ucp #postform fieldset.submit-buttons input.default-submit-action {
+	padding: 0 var(--nx-esp-5);
+	font-weight: 700;
+}
+
+/* ==========================================================================
+   5. Pestañas de opciones, adjuntos y encuesta
+   ========================================================================== */
+.section-posting #tabs {
+	margin-top: var(--nx-esp-4);
+}
+
+.section-posting .panel.bg3 {
+	margin-top: 0;
+	border-top-left-radius: 0;
+}
+
+.section-posting .panel.bg3 h3 {
+	margin-top: 0;
+	font-size: 1.15em;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.section-posting #options-panel fieldset.fields1 dd label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
+/* Adjuntos */
+.section-posting #attach-panel .attach-controls,
+.section-posting #attach-panel .attach-comment {
+	margin-top: var(--nx-esp-2);
+}
+
+.section-posting #file-list-container table.table1 {
+	border-radius: var(--nx-radio-md);
+	overflow: hidden;
+}
+
+.section-posting #file-list-container .file-progress {
+	border-radius: var(--nx-radio-sm);
+}
+
+/* Vista previa (antes del formulario) y revisión del tema (después) */
+.section-posting .post .postbody {
+	width: 100%;
+}
+
+.section-posting .post .postbody h3 {
+	font-size: 1.2em;
+	text-transform: none;
+}
+
+/* ==========================================================================
+   6. Móvil (≤ 700px): campo de asunto, barra y envío utilizables con el dedo
+   ========================================================================== */
+@media (max-width: 700px) {
+	.section-posting #postingbox,
+	.section-ucp #postform #postingbox,
+	.section-posting .panel.bg3 {
+		padding: var(--nx-esp-3);
+	}
+
+	.section-posting fieldset.fields1 dt {
+		width: auto;
+		float: none;
+		margin-bottom: 4px;
+	}
+
+	.section-posting fieldset.fields1 dd {
+		margin-left: 0;
+	}
+
+	.section-posting #format-buttons,
+	.section-ucp #postform #format-buttons {
+		width: auto;
+	}
+
+	/* Emoticonos debajo del texto: la barra BBCode queda unida al área de escritura.
+	   En el UCP no depende de #postingbox: la edición de firma no lo tiene (Fase 8). */
+	.section-posting #postingbox fieldset.fields1,
+	.section-ucp #postform fieldset.fields1:has(> #format-buttons) {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.section-posting #postingbox #smiley-box,
+	.section-ucp #postform #smiley-box {
+		order: 1;
+		margin-top: var(--nx-esp-3);
+	}
+
+	.section-posting #format-buttons .button,
+	.section-ucp #postform #format-buttons .button {
+		min-width: 40px;
+		min-height: 40px;
+	}
+
+	.section-posting #message-box textarea,
+	.section-ucp #postform #message-box textarea {
+		min-height: 220px;
+	}
+
+	.section-posting fieldset.submit-buttons,
+	.section-ucp #postform fieldset.submit-buttons {
+		justify-content: stretch;
+	}
+
+	.section-posting fieldset.submit-buttons input,
+	.section-ucp #postform fieldset.submit-buttons input {
+		flex: 1 1 auto;
+		min-height: 44px;
+	}
+}

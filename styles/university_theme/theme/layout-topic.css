@@ -1,0 +1,366 @@
+/*  NexoU — Vista de tema (viewtopic.php) y contenido de mensajes · Fase 5
+    Importado desde stylesheet.css (se carga ANTES que el resto de stylesheet.css).
+    - Sección 1 (contenido: citas, código, enlaces, imágenes, adjuntos) usa .postbody .content
+      y se aplica en todo el foro: vista de tema, vista previa, revisión del tema, MP y MCP.
+    - El resto va bajo .section-viewtopic. Sin plantillas sobrescritas: se hereda prosilver.
+*/
+
+/* ==========================================================================
+   1. Contenido de los mensajes (global)
+   ========================================================================== */
+.postbody .content {
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+}
+
+.postbody .content .postlink {
+	border-bottom: 0;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+.postbody .content .postlink:hover {
+	text-decoration-thickness: 2px;
+}
+
+.postbody .content img.postimage {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--nx-radio-sm);
+}
+
+/* Citas */
+.postbody .content blockquote {
+	margin: var(--nx-esp-3) 0;
+	padding: var(--nx-esp-3) var(--nx-esp-4);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+	font-size: 0.95em;
+}
+
+.postbody .content blockquote cite {
+	display: block;
+	margin-bottom: var(--nx-esp-1);
+	color: var(--nx-carbon);
+	font-family: var(--nx-font-titulos);
+	font-size: 0.85em;
+	font-style: normal;
+	font-weight: 700;
+}
+
+.postbody .content blockquote cite span {
+	color: var(--nx-texto-secundario);
+	font-family: var(--nx-font-texto);
+	font-weight: 400;
+}
+
+/* Código */
+.postbody .content .codebox {
+	margin: var(--nx-esp-3) 0;
+	padding: 0;
+	overflow: hidden;
+	background-color: var(--nx-superficie-alt);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+}
+
+.postbody .content .codebox p {
+	margin: 0;
+	padding: 6px var(--nx-esp-3);
+	border-bottom: 1px solid var(--nx-borde);
+	color: var(--nx-texto-secundario);
+	font-family: var(--nx-font-texto);
+	font-size: 0.75em;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.postbody .content .codebox p a {
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.postbody .content .codebox pre {
+	margin: 0;
+	padding: var(--nx-esp-3);
+}
+
+.postbody .content .codebox code {
+	font-size: 0.82em;
+	line-height: 1.55;
+}
+
+/* Adjuntos */
+.postbody dl.attachbox {
+	margin: var(--nx-esp-4) 0 0;
+	padding: var(--nx-esp-2) var(--nx-esp-3);
+	background-color: var(--nx-marfil);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+}
+
+.postbody dl.attachbox dt {
+	color: var(--nx-carbon);
+	font-family: var(--nx-font-titulos);
+	font-weight: 700;
+}
+
+.postbody dl.attachbox dd {
+	border-top-color: var(--nx-borde-suave);
+}
+
+.postbody dl.file dt .postlink,
+.postbody dl.file dt a {
+	font-weight: 600;
+}
+
+.postbody dl.thumbnail img,
+.postbody .attach-image img {
+	border-color: var(--nx-borde);
+	border-radius: var(--nx-radio-sm);
+}
+
+/* Firma y avisos secundarios: no compiten con el contenido */
+.postbody .signature {
+	margin-top: var(--nx-esp-4);
+	padding-top: var(--nx-esp-2);
+	border-top: 1px solid var(--nx-borde-suave);
+	color: var(--nx-texto-secundario);
+	font-size: 1.1em;
+}
+
+.postbody .notice {
+	margin-top: var(--nx-esp-3);
+	padding-top: var(--nx-esp-2);
+	border-top: 1px solid var(--nx-borde-suave);
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	font-style: italic;
+}
+
+/* ==========================================================================
+   2. Título del tema y barra de acciones
+   ========================================================================== */
+.section-viewtopic h2.topic-title {
+	margin: var(--nx-esp-3) 0 var(--nx-esp-2);
+	font-size: clamp(24px, 2.4vw, 32px);
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 1.18;
+	max-width: 32ch;
+	text-wrap: balance;
+}
+
+.section-viewtopic h2.topic-title a {
+	color: var(--nx-carbon);
+	text-decoration: none;
+}
+
+.section-viewtopic h2.topic-title a:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+/* Barra de acciones y botón principal ("Responder"): compartidos con el foro en layout-forum.css §3 */
+
+/* ==========================================================================
+   3. Mensajes: autor a la izquierda (LTR, escritorio), contenido legible
+   ========================================================================== */
+.section-viewtopic .post {
+	padding: var(--nx-esp-5);
+	margin-bottom: var(--nx-esp-3);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+}
+
+.section-viewtopic .post.bg1,
+.section-viewtopic .post.bg2 {
+	background-color: var(--nx-superficie);
+}
+
+/* Mensaje sin leer: borde completo terracota (no una barra lateral) */
+.section-viewtopic .post.unreadpost {
+	border-color: var(--nx-terracota);
+}
+
+.section-viewtopic .post.reported {
+	background-color: var(--nx-terracota-tenue);
+}
+
+/* Perfil del autor */
+.section-viewtopic .postprofile {
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	line-height: 1.4;
+}
+
+.section-viewtopic .postprofile dd,
+.section-viewtopic .postprofile dt {
+	margin-left: 0;
+	line-height: 1.4;
+}
+
+.section-viewtopic .postprofile dt {
+	margin-bottom: var(--nx-esp-1);
+}
+
+.section-viewtopic .postprofile .avatar-container {
+	margin-bottom: var(--nx-esp-2);
+}
+
+.section-viewtopic .postprofile .avatar img {
+	width: 64px;
+	height: 64px;
+	max-width: 64px;
+	max-height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.section-viewtopic .postprofile dt a.username,
+.section-viewtopic .postprofile dt a.username-coloured {
+	font-family: var(--nx-font-titulos);
+	font-size: 1.15em;
+	font-weight: 700;
+}
+
+.section-viewtopic .postprofile dt a.username {
+	color: var(--nx-carbon);
+}
+
+.section-viewtopic .postprofile dd.profile-rank {
+	margin-bottom: var(--nx-esp-2);
+	color: var(--nx-texto-secundario);
+	font-size: 0.95em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.section-viewtopic .postprofile dd strong {
+	color: var(--nx-texto-secundario);
+	font-weight: 600;
+}
+
+/* Cuerpo del mensaje */
+.section-viewtopic .postbody h3 {
+	margin-bottom: var(--nx-esp-1);
+	font-size: 1.25em;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+	text-transform: none;
+}
+
+.section-viewtopic .postbody h3 a {
+	color: var(--nx-carbon);
+}
+
+.section-viewtopic p.author {
+	margin-bottom: var(--nx-esp-3);
+	padding: 0;
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	line-height: 1.4;
+}
+
+.section-viewtopic p.author .icon {
+	color: var(--nx-texto-secundario);
+}
+
+.section-viewtopic p.author time {
+	font-variant-numeric: tabular-nums;
+}
+
+.section-viewtopic .postbody .content {
+	max-width: 34em; /* ≈ 70-75 caracteres con Source Sans 3 (ch se mide con el 0, más ancho) */
+	color: var(--nx-carbon);
+}
+
+/* Botones del mensaje (citar, editar, borrar, reportar, avisar, info): discretos hasta el hover/foco */
+.section-viewtopic .post-buttons .button {
+	min-width: 30px;
+	min-height: 30px;
+	background-color: transparent;
+	border-color: transparent;
+}
+
+.section-viewtopic .post-buttons .button .icon {
+	color: var(--nx-texto-secundario);
+}
+
+.section-viewtopic .post-buttons .button:hover,
+.section-viewtopic .post-buttons .button:focus-visible {
+	background-color: var(--nx-fila-hover);
+	border-color: var(--nx-borde);
+}
+
+.section-viewtopic .post-buttons .button:hover .icon,
+.section-viewtopic .post-buttons .button:focus-visible .icon {
+	color: var(--nx-terracota-oscuro);
+}
+
+.section-viewtopic .back2top .top {
+	opacity: 0.8;
+}
+
+/* Encuesta */
+.section-viewtopic .panel h2.poll-title {
+	color: var(--nx-carbon);
+	font-size: 1.5em;
+	font-weight: 700;
+}
+
+.section-viewtopic fieldset.polls dl {
+	padding: var(--nx-esp-2) 0;
+}
+
+.section-viewtopic fieldset.polls dd.resultbar div {
+	border-radius: var(--nx-radio-sm);
+}
+
+.section-viewtopic fieldset.polls dd.poll_option_percent {
+	color: var(--nx-carbon);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Escritorio LTR: perfil a la izquierda en columna fija, contenido a la derecha */
+@media (min-width: 701px) {
+	.ltr.section-viewtopic .post.has-profile .postprofile {
+		float: left;
+		width: 168px;
+		margin: 0;
+		padding-right: var(--nx-esp-4);
+		border-width: 0 1px 0 0;
+		border-color: var(--nx-borde-suave);
+	}
+
+	.ltr.section-viewtopic .post.has-profile .postbody {
+		float: right;
+		width: calc(100% - 168px - var(--nx-esp-5));
+	}
+}
+
+/* ==========================================================================
+   4. Móvil (≤ 700px): prosilver pone el perfil como franja superior
+   ========================================================================== */
+@media (max-width: 700px) {
+	.section-viewtopic .post {
+		padding: var(--nx-esp-3) var(--nx-esp-4);
+	}
+
+	.section-viewtopic .postprofile {
+		border-color: var(--nx-borde-suave);
+	}
+
+	.section-viewtopic .postprofile .avatar img {
+		width: 40px;
+		height: 40px;
+	}
+
+	.section-viewtopic .action-bar > .pagination {
+		margin-left: 0;
+	}
+}

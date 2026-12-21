@@ -1,0 +1,85 @@
+<!--
+	NexoU (E2, Fase 3) — acciones de usuario en la cabecera.
+	Bloque trasladado desde prosilver/template/navbar_header.html (3.3.20) sin cambiar condiciones,
+	variables, enlaces ni eventos. data-skip-responsive excluye la lista del colapso de forum_fn.js;
+	core.js registra los desplegables (.dropdown-container) en cualquier parte de la página.
+-->
+<ul id="nx-user-nav" class="nx-user-nav linklist" data-skip-responsive="true" role="menubar">
+<!-- IF S_REGISTERED_USER -->
+	<!-- EVENT navbar_header_user_profile_prepend -->
+	<!-- IF S_NOTIFICATIONS_DISPLAY -->
+		<li class="dropdown-container dropdown-{S_CONTENT_FLOW_BEGIN} nx-user-action" data-skip-responsive="true">
+			<a href="{U_VIEW_ALL_NOTIFICATIONS}" id="notification_list_button" class="dropdown-trigger" title="{L_NOTIFICATIONS}">
+				<i class="icon fa-bell fa-fw" aria-hidden="true"></i><span class="nx-label">{L_NOTIFICATIONS} </span><strong class="badge<!-- IF not NOTIFICATIONS_COUNT --> hidden<!-- ENDIF -->">{NOTIFICATIONS_COUNT}</strong>
+			</a>
+			<!-- INCLUDE notification_dropdown.html -->
+		</li>
+	<!-- ENDIF -->
+	<!-- IF S_DISPLAY_PM -->
+		<li class="nx-user-action" data-skip-responsive="true">
+			<a href="{U_PRIVATEMSGS}" role="menuitem" title="{L_PRIVATE_MESSAGES}">
+				<i class="icon fa-inbox fa-fw" aria-hidden="true"></i><span class="nx-label">{L_PRIVATE_MESSAGES} </span><strong class="badge<!-- IF not PRIVATE_MESSAGE_COUNT --> hidden<!-- ENDIF -->">{PRIVATE_MESSAGE_COUNT}</strong>
+			</a>
+		</li>
+	<!-- ENDIF -->
+	<li id="username_logged_in" class="nx-user-profile<!-- IF CURRENT_USER_AVATAR --> no-bulletin<!-- ENDIF -->" data-skip-responsive="true">
+		<!-- EVENT navbar_header_username_prepend -->
+		<div class="header-profile dropdown-container dropdown-{S_CONTENT_FLOW_BEGIN}">
+			<a href="{U_PROFILE}" class="header-avatar dropdown-trigger"><!-- IF CURRENT_USER_AVATAR -->{CURRENT_USER_AVATAR} <!-- ELSE --><i class="icon fa-user-circle fa-fw" aria-hidden="true"></i><!-- ENDIF --><span class="nx-username">{CURRENT_USERNAME_SIMPLE}</span> <i class="icon fa-caret-down fa-fw" aria-hidden="true"></i></a>
+			<div class="dropdown">
+				<div class="pointer"><div class="pointer-inner"></div></div>
+				<ul class="dropdown-contents" role="menu">
+					<!-- IF U_RESTORE_PERMISSIONS -->
+						<li>
+							<a href="{U_RESTORE_PERMISSIONS}">
+								<i class="icon fa-refresh fa-fw" aria-hidden="true"></i><span>{L_RESTORE_PERMISSIONS}</span>
+							</a>
+						</li>
+					<!-- ENDIF -->
+
+				<!-- EVENT navbar_header_profile_list_before -->
+
+					<li>
+						<a href="{U_PROFILE}" title="{L_PROFILE}" role="menuitem">
+							<i class="icon fa-sliders fa-fw" aria-hidden="true"></i><span>{L_PROFILE}</span>
+						</a>
+					</li>
+					<!-- IF U_USER_PROFILE -->
+						<li>
+							<a href="{U_USER_PROFILE}" title="{L_READ_PROFILE}" role="menuitem">
+								<i class="icon fa-user fa-fw" aria-hidden="true"></i><span>{L_READ_PROFILE}</span>
+							</a>
+						</li>
+					<!-- ENDIF -->
+
+					<!-- EVENT navbar_header_profile_list_after -->
+
+					<li class="separator"></li>
+					<li>
+						<a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" role="menuitem">
+							<i class="icon fa-power-off fa-fw" aria-hidden="true"></i><span>{L_LOGIN_LOGOUT}</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<!-- EVENT navbar_header_username_append -->
+	</li>
+	<!-- EVENT navbar_header_user_profile_append -->
+<!-- ELSE IF not S_IS_BOT -->
+	<li class="nx-guest-login" data-skip-responsive="true">
+		<a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" role="menuitem">
+			<i class="icon fa-power-off fa-fw" aria-hidden="true"></i><span>{L_LOGIN_LOGOUT}</span>
+		</a>
+	</li>
+	<!-- IF S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
+		<li class="nx-guest-register" data-skip-responsive="true">
+			<a href="{U_REGISTER}" class="nx-button-primary" role="menuitem">
+				<span>{L_REGISTER}</span>
+			</a>
+		</li>
+	<!-- ENDIF -->
+	<!-- EVENT navbar_header_logged_out_content -->
+<!-- ENDIF -->
+</ul>
+<!-- INCLUDEJS nexou-dropdowns.js -->

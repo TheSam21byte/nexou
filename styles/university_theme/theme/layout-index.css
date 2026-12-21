@@ -1,0 +1,441 @@
+/*  NexoU — Portada (index.php) · Fase 4
+    Importado desde stylesheet.css. Se carga ANTES que el resto de stylesheet.css (las reglas
+    @import van primero), por eso todas las reglas empiezan por .section-index (clase que phpBB
+    pone en <body> de la portada): solo afectan a la portada y su especificidad gana a las
+    reglas generales del tema. Usa los tokens --nx-* definidos en stylesheet.css.
+    Plantilla: template/index_body.html. forumlist_body.html se hereda de prosilver.
+*/
+
+/* ==========================================================================
+   1. Bienvenida
+   ========================================================================== */
+.section-index .nx-welcome {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--nx-esp-5);
+	background-color: var(--nx-arena);
+	border-radius: var(--nx-radio-lg);
+	padding: var(--nx-esp-5) 28px;
+	margin: var(--nx-esp-3) 0 var(--nx-esp-5);
+}
+
+.section-index .nx-welcome-text {
+	min-width: 0;
+}
+
+.section-index h2.nx-welcome-title {
+	color: var(--nx-carbon);
+	font-size: clamp(24px, 2.6vw, 34px);
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 1.12;
+	margin: 0;
+	max-width: 24ch;
+	text-wrap: balance;
+	border: 0;
+}
+
+.section-index .nx-welcome-lead {
+	color: var(--nx-texto-secundario);
+	font-size: 1.4em;
+	line-height: 1.45;
+	margin: var(--nx-esp-2) 0 0;
+	max-width: 60ch;
+}
+
+.section-index a.nx-welcome-action {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--nx-esp-2);
+	min-height: 40px;
+	padding: 0 var(--nx-esp-4);
+	border-radius: var(--nx-radio-md);
+	background-color: var(--nx-carbon);
+	color: var(--nx-marfil);
+	font-family: var(--nx-font-titulos);
+	font-size: 1.25em;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color var(--nx-transicion), color var(--nx-transicion);
+}
+
+.section-index a.nx-welcome-action:hover {
+	background-color: var(--nx-terracota);
+	color: var(--nx-carbon);
+}
+
+.section-index a.nx-welcome-action .icon {
+	color: inherit;
+	font-size: 14px;
+}
+
+/* La descripción ya es el subtítulo de la bienvenida: no se repite en la cabecera */
+.section-index .headerbar .site-description p:not(.skiplink) {
+	display: none;
+}
+
+/* ==========================================================================
+   2. Distribución 70 / 30
+   ========================================================================== */
+.section-index .nx-index-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+	gap: var(--nx-esp-5);
+	align-items: start;
+}
+
+/* Destino del enlace "Forums": recibe el foco al saltar, sin anillo permanente */
+.section-index .nx-index-main:focus {
+	outline: none;
+}
+
+.section-index .nx-index-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--nx-esp-1) var(--nx-esp-4);
+	margin-bottom: var(--nx-esp-3);
+}
+
+.section-index .nx-index-meta p.time {
+	float: none;
+	margin: 0;
+	color: var(--nx-texto-secundario);
+	font-size: 1.1em;
+}
+
+.section-index .nx-index-meta .action-bar {
+	margin: 0 0 0 auto;
+}
+
+.section-index .nx-index-meta .mark-read {
+	float: none;
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Categorías y filas de foros (marcado nativo de forumlist_body.html)
+   ========================================================================== */
+.section-index .forabg {
+	margin-bottom: var(--nx-esp-5);
+}
+
+/* Cabecera de categoría: nombre editorial + etiquetas de columna discretas */
+.section-index .forabg li.header dl.row-item {
+	padding: var(--nx-esp-2) 0 6px;
+}
+
+.section-index .forabg li.header dt .list-inner {
+	padding-left: var(--nx-esp-4);
+	font-family: var(--nx-font-titulos);
+	font-size: 1.3em;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.section-index .forabg li.header dd {
+	color: var(--nx-texto-sobre-oscuro);
+	font-size: 1em; /* 12px: mínimo legible de 11px para etiquetas funcionales */
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	line-height: 2.2em;
+}
+
+/* Filas */
+.section-index ul.forums li.row {
+	border-bottom-color: var(--nx-borde-suave);
+}
+
+.section-index ul.forums dl.row-item {
+	background-position: var(--nx-esp-4) 50%;
+	background-size: 40px;
+}
+
+.section-index ul.forums dl.row-item dt .list-inner {
+	padding: var(--nx-esp-4) var(--nx-esp-3) var(--nx-esp-4) 72px;
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	line-height: 1.5;
+}
+
+.section-index ul.forums a.forumtitle {
+	display: inline-block;
+	margin-bottom: 2px;
+	color: var(--nx-carbon);
+	font-size: 1.35em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.section-index ul.forums a.forumtitle:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+/* Foros con mensajes sin leer: título más pesado además del icono */
+.section-index ul.forums dl.forum_unread a.forumtitle,
+.section-index ul.forums dl.forum_unread_subforum a.forumtitle,
+.section-index ul.forums dl.forum_unread_locked a.forumtitle {
+	font-weight: 800;
+}
+
+.section-index ul.forums dl.row-item dt strong {
+	color: var(--nx-carbon);
+	font-weight: 600;
+}
+
+.section-index ul.forums a.subforum {
+	font-weight: 600;
+}
+
+/* Enlace invisible sobre el icono de "sin leer" (nativo) alineado al nuevo icono */
+.section-index ul.forums dl a.row-item-link {
+	width: 40px;
+	height: 40px;
+	margin-top: -20px;
+	margin-left: var(--nx-esp-4);
+	border-radius: 50%;
+}
+
+/* Contadores */
+.section-index ul.forums dd.topics,
+.section-index ul.forums dd.posts {
+	padding-top: 20px;
+	color: var(--nx-carbon);
+	font-family: var(--nx-font-titulos);
+	font-size: 1.35em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+}
+
+/* Última publicación */
+.section-index ul.forums dd.lastpost {
+	padding-top: var(--nx-esp-4);
+	padding-left: var(--nx-esp-3);
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	line-height: 1.5;
+}
+
+.section-index ul.forums dd.lastpost a.lastsubject {
+	color: var(--nx-carbon);
+	font-weight: 700;
+}
+
+.section-index ul.forums dd.lastpost a.lastsubject:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+.section-index ul.forums dd.lastpost .icon {
+	color: var(--nx-texto-secundario);
+}
+
+.section-index ul.forums dd.lastpost time {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Iconos de estado propios (sustituyen los GIF azules de prosilver).
+   Sin leer = terracota + punto sólido; leído = arena; también se distinguen por forma. */
+.section-index dl.row-item.forum_read,
+.section-index dl.row-item.forum_read_subforum {
+	background-image: url("images/forum-read.svg");
+}
+
+.section-index dl.row-item.forum_unread,
+.section-index dl.row-item.forum_unread_subforum {
+	background-image: url("images/forum-unread.svg");
+}
+
+.section-index dl.row-item.forum_read_locked {
+	background-image: url("images/forum-read-locked.svg");
+}
+
+.section-index dl.row-item.forum_unread_locked {
+	background-image: url("images/forum-unread-locked.svg");
+}
+
+.section-index dl.row-item.forum_link {
+	background-image: url("images/forum-link.svg");
+}
+
+/* ==========================================================================
+   4. Barra lateral: acceso, conectados, cumpleaños, estadísticas
+   Un solo panel con secciones separadas por divisores (no una pila de tarjetas).
+   ========================================================================== */
+.section-index .nx-index-sidebar {
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+	padding: var(--nx-esp-1) var(--nx-esp-5);
+}
+
+.section-index .nx-side-block {
+	margin: 0;
+	padding: var(--nx-esp-4) 0;
+	border-top: 1px solid var(--nx-borde-suave);
+}
+
+.section-index .nx-side-block:first-child {
+	border-top: 0;
+}
+
+.section-index .nx-side-block h3 {
+	margin: 0 0 var(--nx-esp-2);
+	padding: 0;
+	border: 0;
+	color: var(--nx-carbon);
+	font-size: 1.05em;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.section-index .nx-side-block p {
+	margin: 0;
+	color: var(--nx-texto-secundario);
+	font-size: 1.15em;
+	line-height: 1.55;
+}
+
+.section-index .nx-side-block p strong {
+	color: var(--nx-carbon);
+}
+
+.section-index .nx-side-block em {
+	font-style: normal;
+}
+
+/* Estadísticas: una cifra por línea (los separadores • quedan ocultos) */
+.section-index .nx-stats .nx-stat {
+	display: block;
+	padding: 2px 0;
+}
+
+.section-index .nx-stats .nx-stat-sep {
+	display: none;
+}
+
+/* Acceso rápido para invitados: campos apilados */
+.section-index .nx-side-login fieldset.quick-login {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--nx-esp-2);
+	max-width: 420px;
+	font-size: 1.1em;
+}
+
+.section-index .nx-side-login fieldset.quick-login label {
+	display: block;
+	padding: 0;
+	white-space: normal;
+	color: var(--nx-texto-secundario);
+}
+
+.section-index .nx-side-login fieldset.quick-login label span {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+	color: var(--nx-carbon);
+}
+
+/* prosilver limita estos campos (15% en escritorio; 85% / 300px en móvil) */
+.section-index .nx-side-login fieldset.quick-login input.inputbox {
+	width: 100%;
+	max-width: none;
+	box-sizing: border-box;
+	height: 36px;
+	margin: 0;
+}
+
+.section-index .nx-side-login fieldset.quick-login label > span {
+	min-width: 0;
+}
+
+.section-index .nx-side-login fieldset.quick-login label[for="autologin"] {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	text-align: left;
+}
+
+.section-index .nx-side-login fieldset.quick-login .responsive-hide {
+	display: none;
+}
+
+.section-index .nx-side-login input.button2 {
+	align-self: flex-start;
+	min-height: 36px;
+}
+
+/* ==========================================================================
+   5. Tablet y móvil: una sola columna
+   ========================================================================== */
+@media (max-width: 960px) {
+	.section-index .nx-index-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 700px) {
+	.section-index .nx-welcome {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--nx-esp-4);
+		border-radius: 0;
+		margin: var(--nx-esp-3) -5px var(--nx-esp-4);
+		padding: var(--nx-esp-5) var(--nx-esp-4);
+	}
+
+	.section-index .nx-welcome-lead {
+		font-size: 1.3em;
+	}
+
+	.section-index .nx-index-meta {
+		justify-content: center;
+	}
+
+	.section-index .nx-index-meta .action-bar {
+		margin: 0;
+	}
+
+	.section-index .forabg li.header dt .list-inner {
+		padding-left: var(--nx-esp-3);
+		text-align: left;
+	}
+
+	.section-index ul.forums dl.row-item {
+		background-position: var(--nx-esp-3) var(--nx-esp-4);
+		background-size: 36px;
+	}
+
+	.section-index ul.forums dl.row-item dt .list-inner {
+		padding: var(--nx-esp-3) var(--nx-esp-3) var(--nx-esp-3) 60px;
+	}
+
+	.section-index ul.forums dl a.row-item-link {
+		top: var(--nx-esp-4);
+		width: 36px;
+		height: 36px;
+		margin-top: 0;
+		margin-left: var(--nx-esp-3);
+	}
+
+	.section-index .nx-index-sidebar {
+		border-radius: 0;
+		border-left: 0;
+		border-right: 0;
+		margin: 0 -5px;
+		padding: var(--nx-esp-1) var(--nx-esp-4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.section-index a.nx-welcome-action {
+		transition: none;
+	}
+}

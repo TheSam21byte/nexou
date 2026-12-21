@@ -1,0 +1,2 @@
+/* Carga desde viewtopic_print.html y ucp_pm_viewmessage_print.html ({T_THEME_PATH}/print.css): reutiliza prosilver. */
+@import url("../../prosilver/theme/print.css?v=3.3.20");

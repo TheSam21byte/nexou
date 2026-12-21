@@ -1,0 +1,1567 @@
+/*  NexoU — university_theme (tema hijo de prosilver, phpBB 3.3.20)
+    phpBB no hereda los archivos de theme/ del padre: {T_STYLESHEET_LINK} apunta
+    siempre al estilo activo. Por eso se importa prosilver aquí; las url() internas
+    se resuelven respecto al archivo importado, así que sus imágenes siguen funcionando.
+    Los estilos propios de NexoU van DEBAJO de este import para sobrescribir prosilver.
+*/
+@import url("../../prosilver/theme/stylesheet.css?v=3.3.20");
+/* Portada (Fase 4). Reglas bajo .section-index; ver comentario en el archivo. */
+@import url("layout-index.css?v=fase4");
+/* Foros, temas y editor (Fase 5). Reglas bajo .section-viewforum / .section-viewtopic / .section-posting. */
+@import url("layout-forum.css?v=fase5");
+@import url("layout-topic.css?v=fase5");
+@import url("layout-posting.css?v=fase5");
+/* Autenticación y registro (Fase 6). Reglas por id de formulario nativo (#login, #register…). */
+@import url("layout-auth.css?v=fase6");
+/* Perfil público, miembros (Fase 7): .section-memberlist. UCP y MP (Fase 7): .section-ucp #cp-main. */
+@import url("layout-profile.css?v=fase7");
+@import url("layout-ucp.css?v=fase7");
+
+/* ==========================================================================
+   1. Tipografías (auto-alojadas, OFL; ver fonts/OFL-*.txt)
+   Fuentes variables: un archivo por subconjunto cubre todos los pesos.
+   local() primero: si el equipo ya las tiene instaladas no se descargan.
+   ========================================================================== */
+@font-face {
+	font-family: "Manrope";
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: local("Manrope"), url("fonts/manrope-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Manrope";
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: local("Manrope"), url("fonts/manrope-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Source Sans 3";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: local("Source Sans 3"), url("fonts/source-sans-3-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Source Sans 3";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: local("Source Sans 3"), url("fonts/source-sans-3-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Source Sans 3";
+	font-style: italic;
+	font-weight: 200 900;
+	font-display: swap;
+	src: local("Source Sans 3 Italic"), url("fonts/source-sans-3-italic-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Source Sans 3";
+	font-style: italic;
+	font-weight: 200 900;
+	font-display: swap;
+	src: local("Source Sans 3 Italic"), url("fonts/source-sans-3-italic-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ==========================================================================
+   2. Tokens globales
+   Contrastes WCAG medidos (ver README): no usar --nx-terracota como color
+   de texto sobre fondos claros (2,78:1); sí como fondo con texto carbón (5,64:1).
+   ========================================================================== */
+:root {
+	/* Paleta obligatoria */
+	--nx-carbon: #242321;
+	--nx-terracota: #EF7959;
+	--nx-arena: #E7DDCC;
+	--nx-marfil: #F7F5F1;
+	--nx-blanco: #FFFFFF;
+	--nx-terracota-oscuro: #A63F2A;
+
+	/* Derivados (mezclas de la paleta) */
+	--nx-carbon-hover: #3A3835;      /* superficies oscuras en hover */
+	--nx-texto-secundario: #5E5950;  /* 6,95:1 blanco · 5,17:1 arena */
+	--nx-texto-sobre-oscuro: #B9B1A4;/* 7,39:1 sobre carbón */
+	--nx-borde-fuerte: #8A8274;      /* 3,8:1 blanco: límite de campos */
+	--nx-borde: #DDD3C2;             /* divisores decorativos */
+	--nx-borde-suave: #EEE8DD;
+	--nx-fila-hover: #F3EEE5;
+	--nx-superficie-alt: #FBF9F5;
+	--nx-terracota-tenue: #FBE3DA;   /* fondos de aviso / resaltado */
+	--nx-terracota-hover: #F28B6F;
+
+	/* Semántica */
+	--nx-fondo: var(--nx-marfil);
+	--nx-superficie: var(--nx-blanco);
+	--nx-texto: var(--nx-carbon);
+	--nx-enlace: var(--nx-terracota-oscuro);
+	--nx-enlace-hover: var(--nx-carbon);
+	--nx-foco: var(--nx-terracota-oscuro);
+	--nx-foco-sobre-oscuro: var(--nx-terracota);
+
+	/* Tipografía */
+	--nx-font-titulos: "Manrope", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	--nx-font-texto: "Source Sans 3", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	--nx-font-mono: ui-monospace, "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
+
+	/* Espaciado (escala de 4px) */
+	--nx-esp-1: 4px;
+	--nx-esp-2: 8px;
+	--nx-esp-3: 12px;
+	--nx-esp-4: 16px;
+	--nx-esp-5: 24px;
+	--nx-esp-6: 32px;
+
+	/* Bordes y radios */
+	--nx-radio-sm: 4px;
+	--nx-radio-md: 6px;
+	--nx-radio-lg: 10px;
+
+	/* Sombras: solo para capas que flotan sobre el contenido */
+	--nx-sombra-flotante: 0 8px 24px rgba(36, 35, 33, 0.12), 0 1px 3px rgba(36, 35, 33, 0.10);
+
+	/* Movimiento */
+	--nx-transicion: 120ms ease-out;
+}
+
+/* ==========================================================================
+   3. Base y superficies del navegador
+   prosilver dimensiona todo en em sobre un body de 10px pensado para Verdana;
+   Source Sans 3 es más estrecha, así que 12px conserva el ancho de línea.
+   ========================================================================== */
+html, body {
+	color: var(--nx-texto);
+	background-color: var(--nx-fondo);
+}
+
+body {
+	font-family: var(--nx-font-texto);
+	font-size: 12px;
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	accent-color: var(--nx-terracota-oscuro);
+	caret-color: var(--nx-terracota-oscuro);
+	scrollbar-color: var(--nx-borde-fuerte) var(--nx-marfil);
+}
+
+::selection {
+	background-color: var(--nx-terracota);
+	color: var(--nx-carbon);
+}
+
+:focus-visible {
+	outline: 2px solid var(--nx-foco);
+	outline-offset: 2px;
+}
+
+.headerbar :focus-visible,
+.forabg .header :focus-visible,
+.forumbg .header :focus-visible {
+	outline-color: var(--nx-foco-sobre-oscuro);
+}
+
+/* Todas las familias fijadas por prosilver, en un solo lugar */
+fieldset, input, select, select optgroup option, textarea, .message-box textarea,
+.button, a.button1, input.button1, a.button2, input.button2,
+.content, .content p, dl.faq, p.author, .notice, .attachbox dt, dl.file, dl.file dt,
+dl.thumbnail dd, fieldset.polls, fieldset.polls dd div, li.header dt, li.header dd,
+.pagination li.active span, .dropdown-extended .header {
+	font-family: var(--nx-font-texto);
+}
+
+h1, h2, h3, h4, .postbody h3, a.forumtitle, a.topictitle,
+.notification_list p.notifications_title {
+	font-family: var(--nx-font-titulos);
+}
+
+code, pre, kbd, samp, .codebox code {
+	font-family: var(--nx-font-mono);
+}
+
+/* ==========================================================================
+   4. Jerarquía tipográfica
+   ========================================================================== */
+h1 {
+	color: var(--nx-marfil);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+h2 {
+	color: var(--nx-carbon);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+h3 {
+	color: var(--nx-carbon);
+	border-bottom-color: var(--nx-borde);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+h4 {
+	font-weight: 700;
+}
+
+hr {
+	border-color: transparent;
+	border-top-color: var(--nx-borde);
+}
+
+.content h2, .panel h2 {
+	color: var(--nx-carbon);
+	border-bottom-color: var(--nx-borde);
+	font-weight: 700;
+}
+
+/* ==========================================================================
+   5. Enlaces
+   ========================================================================== */
+a {
+	color: var(--nx-enlace);
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+
+a:hover {
+	color: var(--nx-enlace-hover);
+}
+
+a.forumtitle, a.topictitle {
+	color: var(--nx-carbon);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+a.forumtitle:hover, a.topictitle:hover {
+	color: var(--nx-terracota-oscuro);
+	text-decoration: underline;
+}
+
+a.username-coloured {
+	text-underline-offset: 0.18em;
+}
+
+.postlink {
+	color: var(--nx-enlace);
+	border-bottom-color: currentColor;
+}
+
+.postlink:visited {
+	color: #7A3A2C;
+	border-bottom-color: currentColor;
+}
+
+.postlink:hover {
+	background-color: var(--nx-terracota-tenue);
+	color: var(--nx-carbon);
+}
+
+.forumbg .header a, .forabg .header a, th a {
+	color: var(--nx-marfil);
+}
+
+.forumbg .header a:hover, .forabg .header a:hover, th a:hover {
+	color: var(--nx-terracota);
+}
+
+.top i, .arrow-left:hover, .arrow-right:hover {
+	color: var(--nx-texto-secundario);
+}
+
+/* ==========================================================================
+   6. Estructura: contenedor, cabecera, navegación y pie (Fase 3)
+   Plantillas: overall_header.html (cabecera), nexou_header_user.html (acciones
+   de usuario), navbar_header.html (navegación y migas). El pie usa el marcado
+   nativo de overall_footer.html y navbar_footer.html.
+   ========================================================================== */
+.wrap {
+	background-color: transparent;
+	border-color: transparent;
+	padding: var(--nx-esp-5) var(--nx-esp-4);
+}
+
+.page-body {
+	margin: var(--nx-esp-4) 0;
+}
+
+/* prosilver: .action-bar { font-size: 11px } (paginación y acciones quedaban a 11-11,5px en
+   foro, tema, UCP, miembros, búsqueda y MCP). 12px = base del tema. */
+.action-bar {
+	font-size: 12px;
+}
+
+/* --- 6.1 Cabecera compacta: marca · buscador · acciones de usuario --- */
+.headerbar {
+	background-color: var(--nx-carbon);
+	background-image: none;
+	color: var(--nx-marfil);
+	border-radius: var(--nx-radio-lg);
+	padding: var(--nx-esp-3) var(--nx-esp-4);
+	margin-bottom: var(--nx-esp-2);
+}
+
+.headerbar > .inner {
+	display: flex;
+	align-items: center;
+	gap: var(--nx-esp-3) var(--nx-esp-5);
+}
+
+.headerbar > .inner::after {
+	display: none;
+}
+
+/* Marca: logotipo + nombre (+ descripción en pantallas anchas) */
+.headerbar .site-description {
+	float: none;
+	width: auto;
+	flex: 0 1 auto;
+	min-width: 0;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	column-gap: var(--nx-esp-3);
+}
+
+.headerbar .logo {
+	float: none;
+	padding: 0;
+	line-height: 0;
+	border-radius: var(--nx-radio-md);
+}
+
+.headerbar .site_logo {
+	background-image: url("images/nexou-mark.svg");
+	background-size: contain;
+	width: 40px;
+	height: 40px;
+}
+
+.headerbar .site-description h1 {
+	font-size: 1.6em;
+	line-height: 1.15;
+	margin: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.headerbar .site-description p:not(.skiplink) {
+	color: var(--nx-texto-sobre-oscuro);
+	font-size: 1.05em;
+	line-height: 1.3;
+	margin: 0;
+	display: none;
+}
+
+.headerbar .skiplink a {
+	color: var(--nx-marfil);
+}
+
+/* Buscador: campo ancho, centrado entre marca y acciones */
+.headerbar .search-header {
+	float: none;
+	flex: 1 1 320px;
+	max-width: 560px;
+	margin: 0 auto;
+	border-radius: var(--nx-radio-md);
+	box-shadow: none;
+}
+
+/* El hueco de 1px deja ver el fondo del fieldset: divisor entre campo y botones */
+.headerbar .search-header fieldset {
+	display: flex;
+	gap: 1px;
+	background-color: var(--nx-borde-suave);
+	border-radius: var(--nx-radio-md);
+}
+
+.headerbar .search-header .inputbox {
+	flex: 1 1 auto;
+	width: auto;
+	height: 36px;
+	padding: 0 var(--nx-esp-3);
+	border: 0;
+	border-radius: var(--nx-radio-md) 0 0 var(--nx-radio-md);
+	background-color: var(--nx-blanco);
+	font-size: 1.2em;
+}
+
+.headerbar .search-header .button-search,
+.headerbar .search-header .button-search-end {
+	float: none;
+	display: inline-flex;
+	align-items: center;
+	height: 36px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 0;
+	background-color: var(--nx-blanco);
+}
+
+.headerbar .search-header .button-search-end {
+	border-radius: 0 var(--nx-radio-md) var(--nx-radio-md) 0;
+}
+
+.headerbar .search-header .button-search:hover,
+.headerbar .search-header .button-search-end:hover {
+	background-color: var(--nx-fila-hover);
+}
+
+.headerbar .search-header .button .icon {
+	color: var(--nx-carbon);
+}
+
+/* Sobre carbón el foco usa terracota (5,64:1); el terracota oscuro no se distinguiría */
+.headerbar .inputbox:focus,
+.headerbar .button:focus-visible {
+	outline: 2px solid var(--nx-foco-sobre-oscuro);
+	outline-offset: 2px;
+}
+
+/* Acciones de usuario: notificaciones, MP, menú de perfil / login y registro */
+ul.nx-user-nav {
+	display: flex;
+	align-items: center;
+	gap: var(--nx-esp-1);
+	flex: 0 0 auto;
+	margin: 0 0 0 auto;
+	padding: 0;
+}
+
+ul.nx-user-nav > li {
+	float: none;
+	margin: 0;
+	padding: 0;
+	font-size: 1.2em;
+	line-height: 1;
+}
+
+ul.nx-user-nav > li > a,
+ul.nx-user-nav .header-avatar {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 var(--nx-esp-2);
+	border-radius: var(--nx-radio-md);
+	color: var(--nx-marfil);
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color var(--nx-transicion);
+}
+
+ul.nx-user-nav > li > a:hover,
+ul.nx-user-nav .header-avatar:hover,
+ul.nx-user-nav .dropdown-visible > .header-avatar,
+ul.nx-user-nav > li.dropdown-visible > a {
+	background-color: var(--nx-carbon-hover);
+	color: var(--nx-blanco);
+}
+
+ul.nx-user-nav .icon {
+	color: inherit;
+	font-size: 16px;
+}
+
+ul.nx-user-nav .header-avatar .fa-caret-down {
+	font-size: 12px;
+	color: var(--nx-texto-sobre-oscuro);
+}
+
+/* El texto de notificaciones y MP queda para lectores de pantalla y como title */
+ul.nx-user-nav .nx-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+ul.nx-user-nav .badge {
+	position: absolute;
+	top: 2px;
+	right: 0;
+	float: none;
+	min-width: 16px;
+	padding: 2px 4px;
+	border: 2px solid var(--nx-carbon);
+	border-radius: 10px;
+	box-sizing: border-box;
+	font-size: 10px;
+	opacity: 1;
+}
+
+ul.nx-user-nav .header-avatar img {
+	width: 28px;
+	height: 28px;
+	max-height: none;
+	border-radius: 50%;
+	object-fit: cover;
+	vertical-align: middle;
+	margin: 0;
+}
+
+/* prosilver añade una flecha ::after a cada <span> de .header-avatar (aquí habría 2-3 flechas).
+   Se deja solo el icono fa-caret-down del marcado. */
+ul.nx-user-nav a.header-avatar span::after {
+	content: none;
+	display: none;
+}
+
+/* Nombre con color de rol (CURRENT_USERNAME_SIMPLE trae style="color:…"): el texto se pinta en
+   marfil para que sea legible sobre carbón y el color del rol se conserva en un punto (currentColor). */
+/* prosilver fuerza .username-coloured { display: inline !important }: el punto va como inline-block */
+ul.nx-user-nav .header-avatar .username-coloured {
+	-webkit-text-fill-color: var(--nx-marfil);
+}
+
+ul.nx-user-nav .header-avatar .username-coloured::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin: 0 6px 1px 2px;
+	vertical-align: middle;
+	border-radius: 50%;
+	background-color: currentColor;
+	box-shadow: 0 0 0 1.5px var(--nx-marfil);
+}
+
+ul.nx-user-nav .nx-username {
+	max-width: 14em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Invitados */
+ul.nx-user-nav .nx-guest-login .icon {
+	display: none;
+}
+
+ul.nx-user-nav a.nx-button-primary {
+	background-color: var(--nx-terracota);
+	color: var(--nx-carbon);
+	font-weight: 700;
+	padding: 0 var(--nx-esp-4);
+}
+
+ul.nx-user-nav a.nx-button-primary:hover {
+	background-color: var(--nx-terracota-hover);
+	color: var(--nx-carbon);
+}
+
+/* Desplegables dentro de la cabecera: recuperan el texto oscuro */
+.headerbar .dropdown {
+	color: var(--nx-carbon);
+	font-size: 0.92em;
+	line-height: 1.4;
+}
+
+ul.nx-user-nav .dropdown {
+	top: calc(100% + 6px);
+}
+
+.headerbar .dropdown a {
+	color: var(--nx-carbon);
+}
+
+.headerbar .dropdown a:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+.headerbar .dropdown .icon {
+	color: var(--nx-texto-secundario);
+	font-size: 14px;
+}
+
+/* --- 6.2 Navegación principal (barra blanca) y migas de pan --- */
+/* La barra de prosilver deja de ser caja en cabecera y pie (la caja la ponen #nav-main y .page-footer) */
+#page-header .navbar,
+.page-footer .navbar {
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+}
+
+ul#nav-main {
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+	padding: 0 var(--nx-esp-2);
+}
+
+ul#nav-main > li {
+	font-size: 1.2em;
+	line-height: 1;
+	margin-right: 2px;
+	padding: 0;
+}
+
+ul#nav-main > li.rightside {
+	margin-left: 2px;
+	margin-right: 0;
+}
+
+ul#nav-main > li > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 12px var(--nx-esp-2) 10px;
+	border-bottom: 2px solid transparent;
+	color: var(--nx-carbon);
+	font-weight: 600;
+	text-decoration: none;
+	transition: color var(--nx-transicion), border-color var(--nx-transicion);
+}
+
+ul#nav-main > li > a:hover,
+ul#nav-main > li.dropdown-visible > a {
+	color: var(--nx-terracota-oscuro);
+	border-bottom-color: var(--nx-terracota);
+}
+
+ul#nav-main .icon {
+	color: var(--nx-texto-secundario);
+}
+
+ul#nav-main > li > a:hover .icon {
+	color: var(--nx-terracota-oscuro);
+}
+
+ul#nav-main > li.nx-nav-admin > a {
+	color: var(--nx-texto-secundario);
+	font-weight: 600;
+}
+
+ul#nav-main .dropdown {
+	top: calc(100% + 2px);
+}
+
+ul#nav-main .dropdown li {
+	font-size: 0.95em;
+}
+
+ul#nav-main .dropdown-contents a,
+.headerbar .dropdown-contents a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 4px;
+}
+
+ul#nav-main .dropdown a {
+	color: var(--nx-carbon);
+}
+
+ul#nav-main .dropdown a:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+/* Migas de pan: línea ligera fuera de la barra */
+ul#nav-breadcrumbs {
+	border-top: 0;
+	margin: var(--nx-esp-3) 2px 0;
+	padding: 0;
+}
+
+ul#nav-breadcrumbs .breadcrumbs {
+	font-size: 1.15em;
+}
+
+ul#nav-breadcrumbs a {
+	color: var(--nx-texto-secundario);
+}
+
+ul#nav-breadcrumbs a:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+ul#nav-breadcrumbs .crumb:last-child a {
+	color: var(--nx-carbon);
+}
+
+.breadcrumbs .crumb {
+	font-weight: 600;
+}
+
+.sep, .breadcrumbs .crumb:before {
+	color: var(--nx-borde-fuerte);
+}
+
+/* El buscador de la cabecera ya es visible en móvil: el atajo de prosilver sobra */
+ul#nav-breadcrumbs .responsive-search {
+	display: none !important;
+}
+
+/* --- 6.3 Pie de página (arena) --- */
+.page-footer {
+	background-color: var(--nx-arena);
+	border-radius: var(--nx-radio-lg);
+	padding: var(--nx-esp-3) var(--nx-esp-5) var(--nx-esp-4);
+	margin-top: var(--nx-esp-6);
+}
+
+.page-footer ul.linklist > li {
+	font-size: 1.15em;
+}
+
+.page-footer .navbar a {
+	color: var(--nx-carbon);
+}
+
+.page-footer .navbar a:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+.page-footer .navbar .icon {
+	color: var(--nx-texto-secundario);
+}
+
+.page-footer .copyright {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--nx-esp-1) var(--nx-esp-5);
+	border-top: 1px solid var(--nx-borde);
+	margin-top: var(--nx-esp-3);
+	padding: var(--nx-esp-3) 0 0;
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+	text-align: left;
+}
+
+.page-footer .footer-row {
+	margin: 0;
+	font-size: 1em;
+	line-height: 1.5;
+}
+
+.page-footer .copyright a {
+	color: var(--nx-terracota-oscuro);
+}
+
+.page-footer .copyright a:hover {
+	color: var(--nx-carbon);
+}
+
+/* --- 6.4 Escritorio ancho: descripción del sitio bajo el nombre --- */
+@media (min-width: 1100px) {
+	.headerbar .site-description p:not(.skiplink) {
+		display: block;
+	}
+
+	.headerbar .logo {
+		grid-row: 1 / span 2;
+	}
+}
+
+/* --- 6.5 Móvil (≤ 700px): marca + acciones en una fila, buscador debajo --- */
+@media (max-width: 700px) {
+	.headerbar {
+		border-radius: 0;
+		padding: var(--nx-esp-2) var(--nx-esp-3) var(--nx-esp-3);
+	}
+
+	.headerbar > .inner {
+		flex-wrap: wrap;
+		gap: var(--nx-esp-2);
+	}
+
+	.headerbar .site-description {
+		flex: 1 1 0;
+		text-align: left;
+	}
+
+	.headerbar .logo {
+		display: inline-block;
+	}
+
+	.headerbar .site_logo {
+		width: 32px;
+		height: 32px;
+	}
+
+	.headerbar .site-description h1 {
+		font-size: 1.45em;
+		margin: 0;
+		text-align: left;
+	}
+
+	ul.nx-user-nav {
+		order: 2;
+	}
+
+	ul.nx-user-nav > li > a,
+	ul.nx-user-nav .header-avatar {
+		padding: 0 6px;
+	}
+
+	/* Oculto a la vista, no a los lectores de pantalla: sin avatar es el único nombre del menú de perfil */
+	ul.nx-user-nav .nx-username {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.headerbar .search-header {
+		display: block;
+		order: 3;
+		flex: 1 1 100%;
+		max-width: none;
+		margin: 0;
+	}
+
+	.headerbar + .navbar {
+		margin-top: 0;
+	}
+
+	ul#nav-main {
+		border-radius: 0;
+		border-left: 0;
+		border-right: 0;
+	}
+
+	ul#nav-breadcrumbs {
+		margin: var(--nx-esp-3) 0 0;
+	}
+
+	.page-footer {
+		border-radius: 0;
+		margin: var(--nx-esp-5) -5px 0;
+		padding: var(--nx-esp-3) var(--nx-esp-4);
+	}
+}
+
+@media (max-width: 380px) {
+	ul.nx-user-nav a.nx-button-primary {
+		padding: 0 var(--nx-esp-3);
+	}
+}
+
+/* ==========================================================================
+   7. Superficies: paneles, tarjetas, listas de foros y temas
+   ========================================================================== */
+.panel {
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+	color: var(--nx-texto);
+	padding: var(--nx-esp-3) var(--nx-esp-4);
+	margin-bottom: var(--nx-esp-3);
+}
+
+.bg1,
+table.zebra-list tr:nth-child(odd) td, ul.zebra-list li:nth-child(odd) {
+	background-color: var(--nx-superficie);
+}
+
+.bg2,
+table.zebra-list tr:nth-child(even) td, ul.zebra-list li:nth-child(even) {
+	background-color: var(--nx-superficie-alt);
+}
+
+.bg3 {
+	background-color: var(--nx-arena);
+}
+
+/* Contenedor de listas: cabecera carbón, filas blancas */
+.forabg, .forumbg {
+	background-color: var(--nx-carbon);
+	background-image: none;
+	border-radius: var(--nx-radio-lg);
+	padding: 0;
+	margin-bottom: var(--nx-esp-4);
+	overflow: hidden;
+}
+
+.forabg .header, .forumbg .header {
+	padding: var(--nx-esp-1) var(--nx-esp-3);
+}
+
+li.header dt, li.header dd {
+	color: var(--nx-marfil);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	font-size: 0.95em;
+}
+
+li.header dt {
+	font-weight: 700;
+}
+
+ul.forums, ul.topics, .forabg ul.topiclist.forums, .forumbg ul.topiclist.topics {
+	background-color: var(--nx-superficie);
+	background-image: none;
+	filter: none;
+}
+
+ul.topiclist li {
+	color: var(--nx-texto-secundario);
+}
+
+li.row {
+	border-top-color: transparent;
+	border-bottom-color: var(--nx-borde-suave);
+	transition: background-color var(--nx-transicion);
+}
+
+li.row:last-child {
+	border-bottom-color: transparent;
+}
+
+li.row strong {
+	color: var(--nx-carbon);
+}
+
+li.row:hover {
+	background-color: var(--nx-fila-hover);
+}
+
+ul.topiclist dd {
+	border-left-color: var(--nx-borde-suave);
+}
+
+li.row:hover dd {
+	border-left-color: var(--nx-borde);
+}
+
+.rtl ul.topiclist dd, .rtl li.row:hover dd {
+	border-right-color: var(--nx-borde-suave);
+	border-left-color: transparent;
+}
+
+.reported, li.reported:hover {
+	background-color: var(--nx-terracota-tenue) !important;
+}
+
+/* Mensajes (viewtopic) */
+.post {
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+	padding: var(--nx-esp-3) var(--nx-esp-4);
+	margin-bottom: var(--nx-esp-3);
+}
+
+.postprofile {
+	color: var(--nx-texto-secundario);
+	border-color: var(--nx-borde-suave);
+}
+
+.postprofile strong, .post:target .content, .post h3 a.first-unread, .post:target h3 a {
+	color: var(--nx-carbon);
+}
+
+.postbody, .content {
+	color: var(--nx-texto);
+}
+
+.postbody h3 {
+	letter-spacing: -0.01em;
+}
+
+.postbody h3 a {
+	color: var(--nx-carbon);
+}
+
+.content {
+	line-height: 1.55;
+}
+
+.postbody .content {
+	font-size: 1.35em;
+}
+
+.signature, .notice {
+	border-top-color: var(--nx-borde);
+}
+
+p.author {
+	color: var(--nx-texto-secundario);
+}
+
+dl.details dt {
+	color: var(--nx-carbon);
+}
+
+dl.details dd {
+	color: var(--nx-texto-secundario);
+}
+
+/* BBCode */
+blockquote {
+	background-color: var(--nx-marfil);
+	border-color: var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+}
+
+blockquote blockquote {
+	background-color: var(--nx-superficie);
+}
+
+blockquote blockquote blockquote {
+	background-color: var(--nx-marfil);
+}
+
+.codebox {
+	background-color: var(--nx-superficie);
+	border-color: var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+}
+
+.codebox p {
+	border-bottom-color: var(--nx-borde-suave);
+}
+
+.codebox code {
+	color: var(--nx-carbon);
+}
+
+.posthilit {
+	background-color: var(--nx-terracota-tenue);
+	color: var(--nx-carbon);
+}
+
+.attachbox {
+	background-color: var(--nx-superficie);
+	border-color: var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+}
+
+.attachbox dd {
+	border-top-color: var(--nx-borde-suave);
+}
+
+.attachbox p, .attachbox p.stats, dl.file dd, dl.thumbnail dd {
+	color: var(--nx-texto-secundario);
+}
+
+dl.thumbnail dt a:hover img {
+	border-color: var(--nx-terracota-oscuro);
+}
+
+/* Encuestas: barras planas en la gama terracota */
+.pollbar1, .pollbar2, .pollbar3, .pollbar4, .pollbar5 {
+	background-color: var(--nx-terracota);
+	border-bottom-color: var(--nx-terracota-oscuro);
+	border-right-color: var(--nx-terracota-oscuro);
+}
+
+.rtl .pollbar1, .rtl .pollbar2, .rtl .pollbar3, .rtl .pollbar4, .rtl .pollbar5 {
+	border-left-color: var(--nx-terracota-oscuro);
+}
+
+fieldset.polls dd div {
+	color: var(--nx-carbon);
+}
+
+fieldset.polls dl {
+	border-top-color: var(--nx-borde-suave);
+	color: var(--nx-texto-secundario);
+}
+
+fieldset.polls dl.voted {
+	color: var(--nx-carbon);
+}
+
+/* Avisos y reglas */
+div.rules, p.post-notice {
+	background-color: var(--nx-terracota-tenue);
+	background-image: none;
+	color: var(--nx-carbon);
+	border-radius: var(--nx-radio-md);
+}
+
+div.rules strong, .error, dd.profile-warnings {
+	color: var(--nx-terracota-oscuro);
+}
+
+.copyright {
+	color: var(--nx-texto-secundario);
+}
+
+/* ==========================================================================
+   8. Botones
+   .button        → acción neutra (Responder, Nuevo tema, herramientas)
+   input.button1  → acción principal del formulario (Enviar, Identificarse)
+   input.button2  → acción secundaria (Vista previa, Cancelar)
+   ========================================================================== */
+.button {
+	background-color: var(--nx-superficie);
+	background-image: none;
+	filter: none;
+	border-color: var(--nx-borde-fuerte);
+	border-radius: var(--nx-radio-md);
+	box-shadow: none;
+	-webkit-box-shadow: none;
+	color: var(--nx-carbon);
+	font-weight: 600;
+	transition: background-color var(--nx-transicion), border-color var(--nx-transicion);
+}
+
+.button:hover,
+.button:focus {
+	background-color: var(--nx-fila-hover);
+	background-image: none;
+	filter: none;
+	border-color: var(--nx-carbon);
+	text-shadow: none;
+}
+
+.button .icon,
+.button-secondary {
+	color: var(--nx-texto-secundario);
+}
+
+.button-secondary:focus,
+.button-secondary:hover,
+.button:focus .icon,
+.button:hover .icon {
+	color: var(--nx-terracota-oscuro);
+}
+
+.button-search:hover,
+.button-search-end:hover {
+	border-color: var(--nx-carbon);
+}
+
+.caret {
+	border-color: var(--nx-borde);
+}
+
+.contact-icons a {
+	border-color: var(--nx-borde-suave);
+}
+
+.contact-icons a:hover {
+	background-color: var(--nx-fila-hover);
+}
+
+a.button1, input.button1, a.button2, input.button2 {
+	background-color: var(--nx-superficie);
+	background-image: none;
+	filter: none;
+	border-color: var(--nx-borde-fuerte);
+	border-radius: var(--nx-radio-md);
+	color: var(--nx-carbon);
+	font-weight: 600;
+	padding: 4px 12px;
+}
+
+a.button1, input.button1 {
+	background-color: var(--nx-terracota);
+	border-color: var(--nx-terracota);
+	font-weight: 700;
+}
+
+a.button1:hover, input.button1:hover {
+	background-color: var(--nx-terracota-hover);
+	background-image: none;
+	border-color: var(--nx-carbon);
+	color: var(--nx-carbon);
+}
+
+a.button2:hover, input.button2:hover {
+	background-color: var(--nx-fila-hover);
+	background-image: none;
+	border-color: var(--nx-carbon);
+	color: var(--nx-carbon);
+}
+
+input.button1:focus, input.button2:focus {
+	border-color: var(--nx-carbon);
+	color: var(--nx-carbon);
+}
+
+/* prosilver: .button:focus, .button:hover { outline: none } dejaba sin foco visible a todos los
+   .button (acciones, herramientas, botones de mensaje). Misma especificidad, se carga después. */
+.button:focus-visible {
+	outline: 2px solid var(--nx-foco);
+	outline-offset: 2px;
+}
+
+/* prosilver quita el contorno de estos botones (outline-style: none); se restaura para teclado */
+input.button1:focus-visible, input.button2:focus-visible {
+	outline: 2px solid var(--nx-foco);
+	outline-offset: 2px;
+}
+
+input.disabled, .button[disabled], input[disabled].button1, input[disabled].button2 {
+	color: var(--nx-texto-secundario);
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+/* Paginación */
+.pagination li a, .pagination li span {
+	border-radius: var(--nx-radio-sm);
+}
+
+.pagination li a {
+	background: var(--nx-superficie);
+	border-color: var(--nx-borde);
+	color: var(--nx-carbon);
+}
+
+.pagination li.ellipsis span {
+	color: var(--nx-texto-secundario);
+}
+
+.pagination li.active span {
+	background: var(--nx-carbon);
+	border-color: var(--nx-carbon);
+	color: var(--nx-marfil);
+}
+
+.pagination li a:hover, .pagination li a:hover .icon, .pagination .dropdown-visible a.dropdown-trigger, .nojs .pagination .dropdown-container:hover a.dropdown-trigger {
+	background: var(--nx-arena);
+	border-color: var(--nx-borde-fuerte);
+	color: var(--nx-carbon);
+}
+
+.badge {
+	background-color: var(--nx-terracota);
+	color: var(--nx-carbon);
+	font-weight: 700;
+}
+
+/* ==========================================================================
+   9. Formularios
+   ========================================================================== */
+.inputbox, select, textarea {
+	background-color: var(--nx-superficie);
+	border-color: var(--nx-borde-fuerte);
+	border-radius: var(--nx-radio-sm);
+	color: var(--nx-texto);
+}
+
+.inputbox:hover, select:hover, textarea:hover {
+	border-color: var(--nx-carbon);
+}
+
+.inputbox:focus, select:focus, textarea:focus {
+	border-color: var(--nx-terracota-oscuro);
+	outline: 2px solid var(--nx-foco);
+	outline-offset: 0;
+}
+
+.inputbox::placeholder {
+	color: var(--nx-texto-secundario);
+	opacity: 1;
+}
+
+.inputbox:focus::placeholder {
+	color: transparent;
+}
+
+label, dl.mini dt {
+	color: var(--nx-texto-secundario);
+}
+
+dd label, .message-box textarea {
+	color: var(--nx-texto);
+}
+
+fieldset dl:hover dt label {
+	color: var(--nx-carbon);
+}
+
+fieldset.quick-login input.inputbox {
+	background-color: var(--nx-superficie);
+}
+
+.message-box textarea.drag-n-drop-highlight {
+	outline-color: rgba(166, 63, 42, 0.5);
+}
+
+/* Búsqueda */
+.search-box .inputbox,
+.search-box .inputbox:hover,
+.search-box .inputbox:focus {
+	border-color: var(--nx-borde-fuerte);
+}
+
+.search-results li:hover,
+.search-results li.active {
+	background-color: var(--nx-fila-hover);
+}
+
+/* ==========================================================================
+   10. Tablas
+   ========================================================================== */
+table.table1 thead th {
+	color: var(--nx-marfil);
+}
+
+table.table1 tbody tr {
+	border-color: var(--nx-borde-suave);
+}
+
+table.table1 tbody tr:hover, table.table1 tbody tr.hover {
+	background-color: var(--nx-fila-hover);
+	color: var(--nx-carbon);
+}
+
+table.table1 td {
+	color: var(--nx-texto);
+}
+
+table.table1 tbody td {
+	border-top-color: var(--nx-borde-suave);
+}
+
+table.table1 tbody th {
+	border-bottom-color: var(--nx-carbon);
+	color: var(--nx-carbon);
+	background-color: var(--nx-superficie);
+}
+
+table.info tbody th {
+	color: var(--nx-carbon);
+}
+
+/* ==========================================================================
+   11. Capas flotantes: menús desplegables, notificaciones, alertas
+   ========================================================================== */
+.dropdown .dropdown-contents {
+	background: var(--nx-superficie);
+	border-color: var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+	box-shadow: var(--nx-sombra-flotante);
+}
+
+.dropdown-up .dropdown-contents {
+	box-shadow: var(--nx-sombra-flotante);
+}
+
+.dropdown .pointer {
+	border-color: var(--nx-borde) transparent;
+}
+
+.dropdown li, .dropdown li li, .dropdown li.separator,
+.dropdown-extended ul li, .jumpbox .dropdown li {
+	border-color: var(--nx-borde-suave);
+}
+
+.dropdown-extended ul li:hover {
+	background-color: var(--nx-fila-hover);
+	color: var(--nx-carbon);
+}
+
+.dropdown-extended .header {
+	background-color: var(--nx-marfil);
+	background-image: none;
+	filter: none;
+}
+
+.dropdown-extended .header, .dropdown-extended .footer {
+	border-color: var(--nx-borde);
+	color: var(--nx-carbon);
+}
+
+.dropdown-extended .pointer-inner {
+	border-color: var(--nx-marfil) transparent;
+}
+
+.dropdown-extended a.mark_read {
+	background-color: var(--nx-superficie);
+}
+
+.notification_list p.notification-time {
+	color: var(--nx-texto-secundario);
+}
+
+li.notification-reported strong, li.notification-disapproved strong {
+	color: var(--nx-terracota-oscuro);
+}
+
+.phpbb_alert {
+	background-color: var(--nx-superficie);
+	border-color: var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+	box-shadow: var(--nx-sombra-flotante);
+}
+
+.darken {
+	background-color: var(--nx-carbon);
+}
+
+/* Salto rápido entre foros */
+.jumpbox-cat-link {
+	background-color: var(--nx-carbon);
+	border-top-color: var(--nx-carbon);
+	color: var(--nx-marfil);
+}
+
+.jumpbox-cat-link:hover {
+	background-color: var(--nx-carbon-hover);
+	border-top-color: var(--nx-carbon-hover);
+	color: var(--nx-marfil);
+}
+
+.jumpbox-forum-link, .jumpbox-sub-link {
+	background-color: var(--nx-superficie);
+}
+
+.jumpbox-forum-link:hover, .jumpbox-sub-link:hover {
+	background-color: var(--nx-fila-hover);
+}
+
+.jumpbox .dropdown .pointer-inner {
+	border-color: var(--nx-superficie) transparent;
+}
+
+/* ==========================================================================
+   12. Panel de usuario / moderación (UCP, MCP)
+   ========================================================================== */
+.panel-container h3, .panel-container hr, .cp-menu hr {
+	border-color: var(--nx-borde);
+}
+
+.panel-container .panel {
+	background-color: var(--nx-superficie);
+}
+
+.panel-container .panel li.row {
+	border-bottom-color: var(--nx-borde-suave);
+	border-top-color: transparent;
+}
+
+ul.cplist {
+	border-top-color: var(--nx-borde);
+}
+
+.panel-container .panel li.header dd, .panel-container .panel li.header dt,
+.panel-container h2, .panel-container table.table1 thead th {
+	color: var(--nx-carbon);
+}
+
+.panel-container table.table1 thead th {
+	border-bottom-color: var(--nx-carbon);
+}
+
+.cp-main .pm {
+	border-color: var(--nx-borde);
+	background-color: var(--nx-superficie);
+}
+
+.cp-mini {
+	background-color: var(--nx-marfil);
+}
+
+.tabs .tab > a {
+	background: var(--nx-arena);
+	color: var(--nx-carbon);
+	border-radius: var(--nx-radio-md) var(--nx-radio-md) 0 0;
+}
+
+.tabs .tab > a:hover {
+	background: var(--nx-borde);
+	color: var(--nx-carbon);
+}
+
+.tabs .activetab > a,
+.tabs .activetab > a:hover {
+	background-color: var(--nx-superficie);
+	background-image: none;
+	filter: none;
+	border-color: var(--nx-borde);
+	box-shadow: none;
+	color: var(--nx-carbon);
+}
+
+.minitabs .tab > a {
+	background-color: var(--nx-arena);
+}
+
+.minitabs .activetab > a,
+.minitabs .activetab > a:hover {
+	background-color: var(--nx-superficie);
+	color: var(--nx-carbon);
+}
+
+.responsive-tab .responsive-tab-link:before {
+	border-color: var(--nx-texto-secundario);
+}
+
+.responsive-tab .responsive-tab-link:hover:before {
+	border-color: var(--nx-terracota-oscuro);
+}
+
+.navigation a,
+.rtl .navigation a {
+	background: var(--nx-arena);
+	color: var(--nx-carbon);
+	filter: none;
+}
+
+.navigation a:hover {
+	background: var(--nx-borde);
+	color: var(--nx-carbon);
+}
+
+.navigation .active-subsection a,
+.navigation .active-subsection a:hover {
+	background: var(--nx-superficie);
+	color: var(--nx-terracota-oscuro);
+	font-weight: 600;
+}
+
+.gallery label {
+	background: var(--nx-superficie);
+	border-color: var(--nx-borde);
+}
+
+.gallery label:hover {
+	background-color: var(--nx-fila-hover);
+}
+
+/* ==========================================================================
+   13. Móvil (≤ 700px): prosilver quita radios y márgenes laterales en estas
+   superficies; se repite aquí porque las reglas anteriores tienen la misma
+   especificidad y vendrían después.
+   ========================================================================== */
+@media (max-width: 700px) {
+	.wrap {
+		padding: 0 5px;
+	}
+
+	.headerbar, .navbar, .forabg, .forumbg, .post, .panel {
+		border-radius: 0;
+	}
+
+	.cp-main .forabg, .cp-main .forumbg, .cp-main .post, .cp-main .panel {
+		border-radius: var(--nx-radio-lg);
+	}
+
+	.postbody .content {
+		font-size: 1.4em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	li.row, .button, ul.nx-user-nav > li > a, ul.nx-user-nav .header-avatar, ul#nav-main > li > a {
+		transition: none;
+	}
+}

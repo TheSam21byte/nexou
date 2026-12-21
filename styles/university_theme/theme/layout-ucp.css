@@ -1,0 +1,481 @@
+/*  NexoU — Panel de usuario (UCP) y mensajería privada · Fase 7
+    Importado desde stylesheet.css (se carga ANTES que el resto de stylesheet.css).
+    Sin plantillas sobrescritas: ucp_header/ucp_footer y todos los módulos son los de prosilver.
+    Alcance: .section-ucp + estructura propia del UCP (#cp-menu, #cp-main). El acceso y el registro
+    también usan .section-ucp, pero no tienen #cp-main; el MCP usa .section-mcp.
+    El editor de MP y de firma reutiliza layout-posting.css (selectores gemelos .section-ucp #postform).
+*/
+
+/* ==========================================================================
+   1. Título y pestañas de módulo (Resumen, Perfil, Preferencias, MP, Grupos…)
+   ========================================================================== */
+.section-ucp h2.ucp-title {
+	margin: var(--nx-esp-3) 0 var(--nx-esp-3);
+	color: var(--nx-carbon);
+	font-size: clamp(24px, 2.4vw, 30px);
+	font-weight: 800;
+	letter-spacing: -0.025em;
+}
+
+/* Pestañas subrayadas en lugar de solapas: la activa se marca con una línea terracota */
+.section-ucp #page-body > #tabs {
+	margin: 0 0 var(--nx-esp-4);
+	border-bottom: 1px solid var(--nx-borde);
+}
+
+.section-ucp #page-body > #tabs ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--nx-esp-1);
+	margin: 0;
+}
+
+.section-ucp #page-body > #tabs .tab {
+	float: none;
+	margin: 0;
+	font-size: 1.2em;
+}
+
+.section-ucp #page-body > #tabs .tab > a {
+	display: block;
+	margin: 0 0 -1px;
+	padding: 10px var(--nx-esp-3);
+	background: transparent;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	border-radius: 0;
+	color: var(--nx-texto-secundario);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.section-ucp #page-body > #tabs .tab > a:hover {
+	background: transparent;
+	color: var(--nx-carbon);
+	border-bottom-color: var(--nx-borde-fuerte);
+}
+
+.section-ucp #page-body > #tabs .activetab > a,
+.section-ucp #page-body > #tabs .activetab > a:hover {
+	background: transparent;
+	background-image: none;
+	box-shadow: none;
+	color: var(--nx-carbon);
+	font-weight: 700;
+	border-bottom-color: var(--nx-terracota);
+}
+
+/* ==========================================================================
+   2. Armazón: navegación lateral (escritorio) + contenido
+   El panel exterior .panel.bg3 pasa a ser transparente; la rejilla sustituye a los
+   floats de prosilver (cp-menu 19% / cp-main 81%).
+   ========================================================================== */
+.section-ucp .panel.bg3:has(#cp-main) {
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+}
+
+.section-ucp .panel.bg3:has(#cp-main) > .inner > div:has(> #cp-main) {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: var(--nx-esp-5);
+	align-items: start;
+}
+
+.section-ucp #cp-menu,
+.section-ucp #cp-main {
+	float: none;
+	width: auto;
+	margin: 0;
+}
+
+/* Navegación de secciones */
+.section-ucp #navigation {
+	width: auto;
+	padding: 0;
+}
+
+.section-ucp #navigation ul {
+	margin: 0;
+	padding: 0;
+}
+
+.section-ucp #navigation li {
+	display: block;
+	margin: 0 0 2px;
+	font-weight: 600;
+}
+
+.section-ucp #navigation a {
+	display: block;
+	margin: 0;
+	padding: 9px var(--nx-esp-3);
+	background: transparent;
+	border-radius: var(--nx-radio-md);
+	color: var(--nx-carbon);
+	font-size: 1.2em;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.section-ucp #navigation a:hover {
+	background: var(--nx-fila-hover);
+	color: var(--nx-carbon);
+}
+
+.section-ucp #navigation .active-subsection a,
+.section-ucp #navigation .active-subsection a:hover {
+	background: var(--nx-arena);
+	color: var(--nx-carbon);
+	font-weight: 700;
+}
+
+/* Carpetas de MP con mensajes sin leer: el recuento en negrita nativo */
+.section-ucp #navigation a strong {
+	color: var(--nx-terracota-oscuro);
+	font-weight: 800;
+}
+
+.section-ucp #navigation hr {
+	margin: var(--nx-esp-3) var(--nx-esp-2);
+	border-top-color: var(--nx-borde);
+}
+
+/* Amigos conectados / leyenda de colores de MP */
+.section-ucp .cp-mini {
+	margin: var(--nx-esp-4) 0 0;
+	padding: var(--nx-esp-3);
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-md);
+}
+
+.section-ucp .cp-mini dl.mini dt {
+	margin-bottom: var(--nx-esp-1);
+	color: var(--nx-carbon);
+	font-family: var(--nx-font-titulos);
+	font-weight: 700;
+}
+
+.section-ucp .cp-mini dl.mini dd {
+	padding: 2px 0;
+	font-size: 1.1em;
+}
+
+/* ==========================================================================
+   3. Contenido: paneles, títulos y formularios de los módulos
+   ========================================================================== */
+.section-ucp #cp-main h2 {
+	margin: 0 0 var(--nx-esp-3);
+	color: var(--nx-carbon);
+	font-size: 1.75em;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+/* "[ Ver perfil ]" junto al título de Editar perfil */
+.section-ucp #cp-main h2 span.small {
+	color: var(--nx-texto-secundario);
+	font-family: var(--nx-font-texto);
+	font-size: 0.55em;
+	font-weight: 600;
+	letter-spacing: 0;
+	vertical-align: middle;
+}
+
+.section-ucp #cp-main .panel {
+	margin-bottom: var(--nx-esp-4);
+	padding: var(--nx-esp-5);
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+}
+
+.section-ucp #cp-main .panel h3 {
+	margin: 0 0 var(--nx-esp-3);
+	padding-bottom: var(--nx-esp-2);
+	border-bottom-color: var(--nx-borde-suave);
+	color: var(--nx-carbon);
+	font-size: 1.3em;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* :not(.error): los errores conservan su color (regla de layout-auth.css) */
+.section-ucp #cp-main .panel p:not(.error) {
+	color: var(--nx-texto);
+	font-size: 1.2em;
+	line-height: 1.55;
+	text-wrap: pretty;
+}
+
+/* Formularios (perfil, preferencias, avatar, firma, cuenta) */
+.section-ucp #cp-main fieldset {
+	min-width: 0;
+}
+
+.section-ucp #cp-main fieldset dl {
+	padding: var(--nx-esp-2) 0;
+}
+
+.section-ucp #cp-main fieldset dt label,
+.section-ucp #cp-main fieldset dt > strong {
+	color: var(--nx-carbon);
+	font-size: 1.1em;
+	font-weight: 600;
+}
+
+.section-ucp #cp-main fieldset dt span {
+	display: inline-block;
+	margin-top: 2px;
+	color: var(--nx-texto-secundario);
+	font-size: 1em;
+	line-height: 1.45;
+}
+
+.section-ucp #cp-main fieldset dd label {
+	color: var(--nx-texto);
+	font-size: 1.1em;
+}
+
+.section-ucp #cp-main .inputbox,
+.section-ucp #cp-main fieldset select {
+	min-height: 36px;
+	padding: 0 var(--nx-esp-2);
+	font-size: 1.15em;
+}
+
+.section-ucp #cp-main textarea.inputbox {
+	padding: var(--nx-esp-2);
+	line-height: 1.5;
+}
+
+/* Guardar cambios: acción principal destacada; restablecer, secundaria */
+.section-ucp #cp-main fieldset.submit-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--nx-esp-2);
+	padding: var(--nx-esp-2) 0 0;
+}
+
+.section-ucp #cp-main fieldset.submit-buttons input {
+	min-height: 40px;
+	margin: 0;
+	padding: 0 var(--nx-esp-5);
+	font-size: 1.15em;
+}
+
+.section-ucp #cp-main fieldset.submit-buttons input.button1 {
+	font-weight: 700;
+}
+
+/* Avatar actual en "Editar avatar" y en el resumen */
+.section-ucp #cp-main .avatar,
+.section-ucp #cp-main dd img.avatar {
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* Listas y tablas de los módulos (suscripciones, marcadores, borradores, grupos, notificaciones) */
+.section-ucp #cp-main ul.topiclist li.header dt,
+.section-ucp #cp-main ul.topiclist li.header dd {
+	color: var(--nx-texto-secundario);
+	font-family: var(--nx-font-texto);
+	font-size: 1em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.section-ucp #cp-main ul.topiclist li.row:hover {
+	background-color: var(--nx-fila-hover);
+}
+
+.section-ucp #cp-main ul.topiclist dl.row-item {
+	background-position: var(--nx-icon-x) 50%; /* variables de layout-forum.css (10px / 32px) */
+	background-size: var(--nx-icon-size);
+}
+
+.section-ucp #cp-main ul.topiclist dl.row-item dt .list-inner {
+	padding: var(--nx-esp-2) var(--nx-esp-2) var(--nx-esp-2) 52px;
+}
+
+.section-ucp #cp-main a.topictitle {
+	color: var(--nx-carbon);
+	font-weight: 700;
+}
+
+.section-ucp #cp-main a.topictitle:hover {
+	color: var(--nx-terracota-oscuro);
+}
+
+/* ==========================================================================
+   4. Mensajería privada
+   ========================================================================== */
+/* Sin leer: título más pesado (además del icono terracota de layout-forum.css) */
+.section-ucp #cp-main ul.pmlist dl.pm_unread a.topictitle {
+	font-weight: 800;
+}
+
+.section-ucp #cp-main ul.pmlist dl.pm_read a.topictitle {
+	font-weight: 600;
+}
+
+/* Lectura de un MP: misma tarjeta de mensaje que la vista de tema */
+.section-ucp #cp-main .post.pm {
+	padding: var(--nx-esp-5);
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+}
+
+.section-ucp #cp-main .post.pm .postbody h3 {
+	margin-bottom: var(--nx-esp-1);
+	color: var(--nx-carbon);
+	font-size: 1.35em;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.section-ucp #cp-main .post.pm p.author {
+	color: var(--nx-texto-secundario);
+	font-size: 1.05em;
+}
+
+.section-ucp #cp-main .post.pm .postbody .content {
+	max-width: 34em;
+	color: var(--nx-carbon);
+	font-size: 1.35em;
+}
+
+.section-ucp #cp-main .post.pm .postprofile .avatar img {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.section-ucp #cp-main .post-buttons .button {
+	background-color: transparent;
+	border-color: transparent;
+}
+
+.section-ucp #cp-main .post-buttons .button:hover,
+.section-ucp #cp-main .post-buttons .button:focus-visible {
+	background-color: var(--nx-fila-hover);
+	border-color: var(--nx-borde);
+}
+
+/* Colores de marcado de MP (bandas nativas de prosilver y su leyenda): marcado, respondido y
+   reportado pasan a la paleta; amigo e ignorado conservan sus colores nativos (son información). */
+.section-ucp .pmlist li.pm_marked_colour, .section-ucp .pm_marked_colour {
+	border-color: var(--nx-terracota);
+}
+
+.section-ucp .pmlist li.pm_replied_colour, .section-ucp .pm_replied_colour {
+	border-color: var(--nx-borde-fuerte);
+}
+
+.section-ucp .pmlist li.pm_message_reported_colour, .section-ucp .pm_message_reported_colour {
+	border-left-color: var(--nx-terracota-oscuro);
+	border-right-color: var(--nx-terracota-oscuro);
+}
+
+/* Cabecera de redacción (destinatarios) */
+.section-ucp #cp-main #pmheader-postingbox dl {
+	padding: var(--nx-esp-1) 0;
+}
+
+/* ==========================================================================
+   5. Mensajes de confirmación e información (message_body.html, global)
+   ========================================================================== */
+.panel#message {
+	max-width: 640px;
+	margin: var(--nx-esp-5) auto;
+	padding: var(--nx-esp-6);
+	box-sizing: border-box;
+	background-color: var(--nx-superficie);
+	border: 1px solid var(--nx-borde);
+	border-radius: var(--nx-radio-lg);
+}
+
+.panel#message h2.message-title {
+	margin: 0 0 var(--nx-esp-3);
+	padding: 0;
+	border: 0;
+	color: var(--nx-carbon);
+	font-size: clamp(20px, 2vw, 24px);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.panel#message p {
+	color: var(--nx-texto);
+	font-size: 1.3em;
+	line-height: 1.6;
+}
+
+/* ==========================================================================
+   6. Tablet y móvil (≤ 900px): navegación como fila desplazable sobre el contenido
+   ========================================================================== */
+@media (max-width: 900px) {
+	.section-ucp .panel.bg3:has(#cp-main) > .inner > div:has(> #cp-main) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--nx-esp-4);
+	}
+
+	.section-ucp #navigation {
+		max-width: none;
+		margin: 0;
+	}
+
+	.section-ucp #navigation ul {
+		display: flex;
+		gap: var(--nx-esp-1);
+		overflow-x: auto;
+		padding-bottom: var(--nx-esp-1);
+		scrollbar-width: thin;
+	}
+
+	.section-ucp #navigation li {
+		flex: 0 0 auto;
+		margin: 0;
+	}
+
+	.section-ucp #navigation a,
+	.section-ucp #navigation li:first-child a,
+	.section-ucp #navigation li:last-child a {
+		border: 1px solid var(--nx-borde);
+		border-radius: var(--nx-radio-md);
+		white-space: nowrap;
+	}
+
+	.section-ucp #navigation hr {
+		display: none;
+	}
+}
+
+@media (max-width: 700px) {
+	/* prosilver da margin: 0 -5px a todo .panel en móvil; el exterior del UCP y los interiores
+	   lo acumulaban (desbordamiento de 5px). Solo los interiores llegan al borde. */
+	.section-ucp .panel.bg3:has(#cp-main) {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	.section-ucp #cp-main .panel {
+		padding: var(--nx-esp-4);
+	}
+
+	.section-ucp #cp-main fieldset.submit-buttons input {
+		flex: 1 1 auto;
+		min-height: 44px;
+	}
+
+	.panel#message {
+		margin: var(--nx-esp-3) 0;
+		padding: var(--nx-esp-5) var(--nx-esp-4);
+	}
+}

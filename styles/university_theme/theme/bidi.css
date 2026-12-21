@@ -1,0 +1,2 @@
+/* Carga condicional desde overall_header.html ({T_THEME_PATH}/bidi.css): reutiliza prosilver. */
+@import url("../../prosilver/theme/bidi.css?v=3.3.20");
