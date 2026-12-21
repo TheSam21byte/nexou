@@ -1,0 +1,55 @@
+university_wiki_index:
+    path: /wiki
+    defaults:
+        _controller: university.wiki.controller:index
+    methods: [GET]
+
+university_wiki_create:
+    path: /wiki/create
+    defaults:
+        _controller: university.wiki.controller:create
+    methods: [GET, POST]
+
+university_wiki_view:
+    path: /wiki/{id}
+    defaults:
+        _controller: university.wiki.controller:view
+    requirements:
+        id: '[1-9][0-9]*'
+    methods: [GET]
+university_wiki_edit:
+    path: /wiki/{id}/edit
+    defaults:
+        _controller: university.wiki.controller:edit
+    requirements:
+        id: '[1-9][0-9]*'
+    methods: [GET, POST]
+university_wiki_history:
+    path: /wiki/{id}/history
+    defaults:
+        _controller: university.wiki.controller:history
+    requirements:
+        id: '[1-9][0-9]*'
+    methods: [GET]
+
+university_wiki_revision:
+    path: /wiki/{id}/history/{version}
+    defaults:
+        _controller: university.wiki.controller:revision
+    requirements:
+        id: '[1-9][0-9]*'
+        version: '[1-9][0-9]*'
+    methods: [GET]
+university_wiki_categories:
+    path: /wiki/categories
+    defaults:
+        _controller: university.wiki.controller:manage_categories
+    methods: [GET, POST]
+
+university_wiki_category_edit:
+    path: /wiki/categories/{id}/edit
+    defaults:
+        _controller: university.wiki.controller:manage_categories
+    requirements:
+        id: '[1-9][0-9]*'
+    methods: [GET, POST]

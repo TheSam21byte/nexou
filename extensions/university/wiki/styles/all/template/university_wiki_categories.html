@@ -1,0 +1,138 @@
+{% INCLUDECSS '@university_wiki/wiki.css' %}
+{% INCLUDE 'overall_header.html' %}
+
+<main class="nexou-wiki">
+
+    <header class="wiki-hero">
+
+        <h1>{{ lang('UNIVERSITY_WIKI_CATEGORY_MANAGE') }}</h1>
+
+    </header>
+
+    <div class="wiki-grid">
+
+        <!-- Formulario -->
+        <section class="wiki-card">
+
+            <h2>
+
+                {% if S_WIKI_CATEGORY_EDIT %}
+                    {{ lang('UNIVERSITY_WIKI_CATEGORY_EDIT') }}
+                {% else %}
+                    {{ lang('UNIVERSITY_WIKI_CATEGORY_NEW') }}
+                {% endif %}
+
+            </h2>
+
+            {% if WIKI_ERROR %}
+                <p class="error">{{ WIKI_ERROR|e }}</p>
+            {% endif %}
+
+            <form method="post" action="{{ U_WIKI_SUBMIT|e }}">
+
+                <fieldset>
+
+                    <p>
+                        <label for="category_name">
+                            {{ lang('UNIVERSITY_WIKI_CATEGORY_NAME') }}
+                        </label>
+                    </p>
+
+                    <p>
+                        <input type="text"
+                               id="category_name"
+                               name="category_name"
+                               class="inputbox"
+                               maxlength="100"
+                               value="{{ WIKI_CATEGORY_NAME|e }}"
+                               required>
+                    </p>
+
+                    <p>
+                        <label for="category_description">
+                            {{ lang('UNIVERSITY_WIKI_CATEGORY_DESCRIPTION') }}
+                        </label>
+                    </p>
+
+                    <p>
+                        <textarea id="category_description"
+                                  name="category_description"
+                                  class="inputbox"
+                                  rows="6"
+                                  maxlength="1000">{{ WIKI_CATEGORY_DESCRIPTION|e }}</textarea>
+                    </p>
+
+                </fieldset>
+
+                <button type="submit" class="button1">
+
+                    {{ lang('UNIVERSITY_WIKI_CATEGORY_SAVE') }}
+
+                </button>
+
+                {% if S_WIKI_CATEGORY_EDIT %}
+
+                    <a href="{{ U_WIKI_CATEGORY_NEW|e }}"
+                       class="button">
+
+                        {{ lang('UNIVERSITY_WIKI_CATEGORY_NEW') }}
+
+                    </a>
+
+                {% endif %}
+
+                {S_FORM_TOKEN}
+
+            </form>
+
+        </section>
+
+        <!-- Listado de categorias -->
+        <section class="wiki-card">
+
+            <h2>{{ lang('UNIVERSITY_WIKI_CATEGORIES') }}</h2>
+
+            {% for category in loops.wiki_manage_categories %}
+
+                <article class="wiki-item">
+
+                    <h3>{{ category.NAME|e }}</h3>
+
+                    <p>{{ category.DESCRIPTION|e }}</p>
+
+                    <a href="{{ category.U_EDIT|e }}"
+                       class="button">
+
+                        <i class="icon fa-pencil fa-fw"></i>
+
+                        {{ lang('UNIVERSITY_WIKI_CATEGORY_EDIT') }}
+
+                    </a>
+
+                </article>
+
+            {% else %}
+
+                <p class="wiki-empty">
+                    {{ lang('UNIVERSITY_WIKI_NO_CATEGORIES') }}
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+    <div style="margin-top: 15px;">
+
+        <a href="{{ U_WIKI_INDEX|e }}" class="button">
+
+            {{ lang('UNIVERSITY_WIKI_ARTICLE_BACK') }}
+
+        </a>
+
+    </div>
+
+</main>
+
+{% INCLUDE 'overall_footer.html' %}

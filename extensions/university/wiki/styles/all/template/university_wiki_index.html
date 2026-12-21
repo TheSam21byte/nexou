@@ -1,0 +1,234 @@
+{% INCLUDECSS '@university_wiki/wiki.css' %}
+{% INCLUDE 'overall_header.html' %}
+
+<main class="nexou-wiki">
+
+    <header class="wiki-hero">
+
+        <h1>{{ lang('UNIVERSITY_WIKI_TITLE') }}</h1>
+
+        <p>{{ lang('UNIVERSITY_WIKI_DESCRIPTION') }}</p>
+
+        <div style="margin-top: 15px;">
+
+            {% if S_WIKI_CAN_CREATE %}
+
+                <a href="{{ U_WIKI_CREATE|e }}"
+                   class="button button1">
+
+                    <i class="icon fa-plus-circle fa-fw"></i>
+
+                    {{ lang('UNIVERSITY_WIKI_ARTICLE_CREATE') }}
+
+                </a>
+
+            {% endif %}
+
+            {% if S_WIKI_CAN_MANAGE %}
+
+                <a href="{{ U_WIKI_CATEGORIES|e }}"
+                   class="button button1">
+
+                    <i class="icon fa-cog fa-fw"></i>
+
+                    {{ lang('UNIVERSITY_WIKI_CATEGORY_MANAGE') }}
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+    <!-- Buscador de articulos -->
+    <section class="wiki-card" style="margin-bottom: 15px;">
+
+        <h2>{{ lang('UNIVERSITY_WIKI_SEARCH') }}</h2>
+
+        <form method="get" action="{{ U_WIKI_SEARCH|e }}">
+
+            <input type="hidden" name="search" value="1">
+
+            <input type="text"
+                   name="q"
+                   class="inputbox"
+                   maxlength="100"
+                   aria-label="{{ lang('UNIVERSITY_WIKI_SEARCH') }}"
+                   value="{{ WIKI_SEARCH_QUERY|e }}"
+                   placeholder="{{ lang('UNIVERSITY_WIKI_SEARCH_PLACEHOLDER') }}">
+
+            <select name="category_id"
+                    aria-label="{{ lang('UNIVERSITY_WIKI_CATEGORIES') }}">
+
+                <option value="0">
+
+                    {{ lang('UNIVERSITY_WIKI_SEARCH_ALL_CATEGORIES') }}
+
+                </option>
+
+                {% for category in loops.wiki_categories %}
+
+                    <option value="{{ category.ID }}"
+                        {% if category.SELECTED %}selected{% endif %}>
+
+                        {{ category.NAME|e }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="button1">
+
+                <i class="icon fa-search fa-fw"></i>
+
+                {{ lang('UNIVERSITY_WIKI_SEARCH') }}
+
+            </button>
+
+            {% if S_WIKI_SEARCH_ACTIVE %}
+
+                <a href="{{ U_WIKI_SEARCH|e }}" class="button">
+
+                    {{ lang('UNIVERSITY_WIKI_SEARCH_CLEAR') }}
+
+                </a>
+
+            {% endif %}
+
+        </form>
+
+    </section>
+
+    <div class="wiki-grid">
+
+        <!-- Categorias -->
+        <section class="wiki-card">
+
+            <h2>{{ lang('UNIVERSITY_WIKI_CATEGORIES') }}</h2>
+
+            {% for category in loops.wiki_categories %}
+
+                <article class="wiki-item">
+
+                    <h3>
+
+                        <a href="{{ category.U_FILTER|e }}">
+
+                            {{ category.NAME|e }}
+
+                        </a>
+
+                    </h3>
+
+                    <p>{{ category.DESCRIPTION|e }}</p>
+
+                </article>
+
+            {% else %}
+
+                <p class="wiki-empty">
+
+                    {{ lang('UNIVERSITY_WIKI_NO_CATEGORIES') }}
+
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Articulos -->
+        <section class="wiki-card">
+
+            <h2>
+
+                {% if S_WIKI_SEARCH_ACTIVE %}
+
+                    {{ lang('UNIVERSITY_WIKI_SEARCH_RESULTS') }}
+
+                {% else %}
+
+                    {{ lang('UNIVERSITY_WIKI_RECENT') }}
+
+                {% endif %}
+
+            </h2>
+
+            {% for page in loops.wiki_pages %}
+
+                <article class="wiki-item">
+
+                    <h3>
+
+                        <a href="{{ page.U_VIEW|e }}">
+
+                            {{ page.TITLE|e }}
+
+                        </a>
+
+                    </h3>
+
+                    <p>
+
+                        <i class="icon fa-folder-o fa-fw"></i>
+
+                        {{ page.CATEGORY|e }}
+
+                    </p>
+
+                </article>
+
+            {% else %}
+
+                <p class="wiki-empty">
+
+                    {% if S_WIKI_SEARCH_ACTIVE %}
+
+                        {{ lang('UNIVERSITY_WIKI_SEARCH_EMPTY') }}
+
+                    {% else %}
+
+                        {{ lang('UNIVERSITY_WIKI_NO_PAGES') }}
+
+                    {% endif %}
+
+                </p>
+
+            {% endfor %}
+
+            <!-- Paginacion -->
+            <div style="margin-top: 15px;">
+
+                {% if U_WIKI_PREVIOUS %}
+
+                    <a href="{{ U_WIKI_PREVIOUS|e }}"
+                       class="button">
+
+                        {{ lang('UNIVERSITY_WIKI_SEARCH_PREVIOUS') }}
+
+                    </a>
+
+                {% endif %}
+
+                {% if U_WIKI_NEXT %}
+
+                    <a href="{{ U_WIKI_NEXT|e }}"
+                       class="button">
+
+                        {{ lang('UNIVERSITY_WIKI_SEARCH_NEXT') }}
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% INCLUDE 'overall_footer.html' %}

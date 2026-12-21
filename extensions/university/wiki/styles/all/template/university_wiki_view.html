@@ -1,0 +1,55 @@
+<!-- INCLUDE overall_header.html -->
+
+<div class="panel">
+    <div class="inner">
+
+        <h2>{{ WIKI_ARTICLE_TITLE|e }}</h2>
+
+        <p>
+            <strong>
+                {{ lang('UNIVERSITY_WIKI_ARTICLE_CATEGORY') }}:
+            </strong>
+            {{ WIKI_ARTICLE_CATEGORY|e }}
+        </p>
+
+        <p>
+            {{ lang('UNIVERSITY_WIKI_ARTICLE_VERSION') }}:
+            {{ WIKI_ARTICLE_VERSION }}
+            |
+            {{ lang('UNIVERSITY_WIKI_ARTICLE_UPDATED') }}:
+            {{ WIKI_ARTICLE_UPDATED|e }}
+        </p>
+
+        <hr>
+
+        <div class="content"
+             style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ WIKI_ARTICLE_CONTENT|e }}</div>
+
+        <hr>
+
+        <a href="{{ U_WIKI_INDEX|e }}" class="button">
+            {{ lang('UNIVERSITY_WIKI_ARTICLE_BACK') }}
+            </a>
+            {% if S_WIKI_CAN_EDIT %}
+
+        <a href="{{ U_WIKI_EDIT|e }}" class="button button1">
+
+            <i class="icon fa-pencil fa-fw"></i>
+
+         {{ lang('UNIVERSITY_WIKI_ARTICLE_EDIT') }}
+
+    </a>
+    <a href="{{ U_WIKI_HISTORY|e }}" class="button">
+
+    <i class="icon fa-history fa-fw"></i>
+
+    {{ lang('UNIVERSITY_WIKI_HISTORY') }}
+
+</a>
+
+{% endif %}
+
+    </div>
+</div>
+
+<!-- INCLUDE overall_footer.html -->

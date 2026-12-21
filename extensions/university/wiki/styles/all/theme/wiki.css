@@ -1,0 +1,69 @@
+.nexou-wiki {
+    padding: 20px 0;
+}
+
+.nexou-wiki .wiki-hero {
+    padding: 35px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #164e63, #0891b2);
+    color: #fff;
+}
+
+.nexou-wiki .wiki-hero h1 {
+    font-size: 32px;
+    margin: 0 0 12px;
+    color: #fff;
+}
+
+.nexou-wiki .wiki-hero p {
+    font-size: 15px;
+    color: #e0f2fe;
+    margin: 0;
+}
+
+.nexou-wiki .wiki-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+.nexou-wiki .wiki-card {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #dce4eb;
+    border-radius: 12px;
+}
+
+.nexou-wiki .wiki-card h2 {
+    font-size: 20px;
+    color: #164e63;
+    margin-bottom: 18px;
+}
+
+.nexou-wiki .wiki-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nexou-wiki .wiki-item h3 {
+    color: #164e63;
+    font-size: 16px;
+}
+
+.nexou-wiki .wiki-empty {
+    padding: 18px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+@media (max-width: 768px) {
+    .nexou-wiki .wiki-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nexou-wiki .wiki-hero {
+        padding: 24px;
+    }
+}

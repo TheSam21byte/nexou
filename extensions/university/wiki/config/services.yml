@@ -1,0 +1,23 @@
+services:
+    university.wiki.listener:
+        class: university\wiki\event\listener
+        tags:
+            - { name: event.listener }
+
+    university.wiki.repository:
+        class: university\wiki\service\wiki_repository
+        arguments:
+            - '@dbal.conn'
+            - '%core.table_prefix%'
+
+    university.wiki.controller:
+        class: university\wiki\controller\wiki_controller
+        public: true
+        arguments:
+            - '@controller.helper'
+            - '@template'
+            - '@auth'
+            - '@language'
+            - '@university.wiki.repository'
+            - '@request'
+            - '@user'

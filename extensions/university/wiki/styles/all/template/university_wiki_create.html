@@ -1,0 +1,140 @@
+$template = @'
+{% INCLUDE 'overall_header.html' %}
+
+<h2>
+    {% if S_WIKI_EDIT %}
+        {{ lang('UNIVERSITY_WIKI_ARTICLE_EDIT') }}
+    {% else %}
+        {{ lang('UNIVERSITY_WIKI_ARTICLE_CREATE') }}
+    {% endif %}
+</h2>
+
+<div class="panel">
+    <div class="inner">
+
+        {% if WIKI_ERROR %}
+            <p class="error">{{ WIKI_ERROR|e }}</p>
+        {% endif %}
+
+        {% if not S_WIKI_HAS_CATEGORIES %}
+            <p class="error">
+                {{ lang('UNIVERSITY_WIKI_ARTICLE_NO_CATEGORIES') }}
+            </p>
+        {% endif %}
+
+        <form method="post" action="{{ U_WIKI_SUBMIT|e }}">
+
+            {% if S_WIKI_EDIT %}
+
+                <p>
+                    {{ lang('UNIVERSITY_WIKI_ARTICLE_VERSION') }}:
+                    {{ WIKI_FORM_VERSION }}
+                </p>
+
+                <input type="hidden"
+                       name="base_version"
+                       value="{{ WIKI_FORM_VERSION }}">
+
+            {% endif %}
+
+            <fieldset>
+
+                <dl>
+                    <dt>
+                        <label for="page_title">
+                            {{ lang('UNIVERSITY_WIKI_ARTICLE_TITLE') }}:
+                        </label>
+                    </dt>
+                    <dd>
+                        <input type="text"
+                               id="page_title"
+                               name="page_title"
+                               class="inputbox"
+                               value="{{ WIKI_FORM_TITLE|e }}"
+                               maxlength="255"
+                               required>
+                    </dd>
+                </dl>
+
+                <dl>
+                    <dt>
+                        <label for="category_id">
+                            {{ lang('UNIVERSITY_WIKI_ARTICLE_CATEGORY') }}:
+                        </label>
+                    </dt>
+                    <dd>
+                        <select id="category_id"
+                                name="category_id"
+                                required>
+
+                            {% for category in loops.wiki_form_categories %}
+
+                                <option value="{{ category.ID }}"
+                                    {% if category.SELECTED %}selected{% endif %}>
+                                    {{ category.NAME|e }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+                    </dd>
+                </dl>
+
+                <dl>
+                    <dt>
+                        <label for="page_content">
+                            {{ lang('UNIVERSITY_WIKI_ARTICLE_CONTENT') }}:
+                        </label>
+                    </dt>
+                    <dd>
+                        <textarea id="page_content"
+                                  name="page_content"
+                                  rows="15"
+                                  class="inputbox"
+                                  maxlength="20000"
+                                  required>{{ WIKI_FORM_CONTENT|e }}</textarea>
+                    </dd>
+                </dl>
+
+            </fieldset>
+
+            <fieldset class="submit-buttons">
+
+                <a href="{{ U_WIKI_INDEX|e }}" class="button">
+
+                    {% if S_WIKI_EDIT %}
+                        {{ lang('UNIVERSITY_WIKI_ARTICLE_BACK_VIEW') }}
+                    {% else %}
+                        {{ lang('UNIVERSITY_WIKI_ARTICLE_BACK') }}
+                    {% endif %}
+
+                </a>
+
+                <button type="submit" class="button1"
+                    {% if not S_WIKI_HAS_CATEGORIES or S_WIKI_CONFLICT %}
+                        disabled
+                    {% endif %}>
+
+                    {% if S_WIKI_EDIT %}
+                        {{ lang('UNIVERSITY_WIKI_ARTICLE_SAVE') }}
+                    {% else %}
+                        {{ lang('UNIVERSITY_WIKI_ARTICLE_PUBLISH') }}
+                    {% endif %}
+
+                </button>
+
+                {S_FORM_TOKEN}
+
+            </fieldset>
+
+        </form>
+
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}
+'@
+
+$path = (Resolve-Path ".\extensions\university\wiki\styles\all\template\university_wiki_create.html").Path
+
+[System.IO.File]::WriteAllText($path, $template, [System.Text.UTF8Encoding]::new($false))

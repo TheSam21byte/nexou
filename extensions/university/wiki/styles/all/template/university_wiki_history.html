@@ -1,0 +1,94 @@
+{% INCLUDE 'overall_header.html' %}
+
+<h2>{{ lang('UNIVERSITY_WIKI_HISTORY') }}</h2>
+
+<div class="panel">
+    <div class="inner">
+
+        <h3>{{ WIKI_ARTICLE_TITLE|e }}</h3>
+
+        <table class="table1">
+
+            <thead>
+                <tr>
+                    <th>{{ lang('UNIVERSITY_WIKI_ARTICLE_VERSION') }}</th>
+                    <th>{{ lang('UNIVERSITY_WIKI_ARTICLE_TITLE') }}</th>
+                    <th>{{ lang('UNIVERSITY_WIKI_HISTORY_EDITOR') }}</th>
+                    <th>{{ lang('UNIVERSITY_WIKI_HISTORY_DATE') }}</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for revision in loops.wiki_revisions %}
+
+                    <tr class="bg1">
+
+                        <td>
+
+                            <a href="{{ revision.U_VIEW|e }}">
+                                {{ revision.VERSION }}
+                            </a>
+
+                            {% if revision.CURRENT %}
+                                <strong>
+                                    ({{ lang('UNIVERSITY_WIKI_HISTORY_CURRENT') }})
+                                </strong>
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            <a href="{{ revision.U_VIEW|e }}">
+                                {{ revision.TITLE|e }}
+                            </a>
+                        </td>
+
+                        <td>{{ revision.EDITOR|e }}</td>
+
+                        <td>{{ revision.DATE|e }}</td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            {{ lang('UNIVERSITY_WIKI_HISTORY_EMPTY') }}
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <div style="margin-top: 15px;">
+
+            {% if U_WIKI_NEWER %}
+
+                <a class="button" href="{{ U_WIKI_NEWER|e }}">
+                    {{ lang('UNIVERSITY_WIKI_HISTORY_NEWER') }}
+                </a>
+
+            {% endif %}
+
+            {% if U_WIKI_OLDER %}
+
+                <a class="button" href="{{ U_WIKI_OLDER|e }}">
+                    {{ lang('UNIVERSITY_WIKI_HISTORY_OLDER') }}
+                </a>
+
+            {% endif %}
+
+            <a class="button" href="{{ U_WIKI_BACK_VIEW|e }}">
+                {{ lang('UNIVERSITY_WIKI_ARTICLE_BACK_VIEW') }}
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}

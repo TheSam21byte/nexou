@@ -1,0 +1,47 @@
+{% INCLUDE 'overall_header.html' %}
+
+<div class="panel">
+    <div class="inner">
+
+        <h2>{{ WIKI_REVISION_TITLE|e }}</h2>
+
+        <p>
+            <strong>
+                {{ lang('UNIVERSITY_WIKI_ARTICLE_VERSION') }}:
+            </strong>
+            {{ WIKI_REVISION_VERSION }}
+        </p>
+
+        <p>
+            <strong>
+                {{ lang('UNIVERSITY_WIKI_HISTORY_EDITOR') }}:
+            </strong>
+            {{ WIKI_REVISION_EDITOR|e }}
+        </p>
+
+        <p>
+            <strong>
+                {{ lang('UNIVERSITY_WIKI_HISTORY_DATE') }}:
+            </strong>
+            {{ WIKI_REVISION_DATE|e }}
+        </p>
+
+        <hr>
+
+        <div class="content"
+             style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ WIKI_REVISION_CONTENT|e }}</div>
+
+        <hr>
+
+        <a href="{{ U_WIKI_HISTORY|e }}" class="button">
+            {{ lang('UNIVERSITY_WIKI_HISTORY') }}
+        </a>
+
+        <a href="{{ U_WIKI_BACK_VIEW|e }}" class="button">
+            {{ lang('UNIVERSITY_WIKI_ARTICLE_BACK_VIEW') }}
+        </a>
+
+    </div>
+</div>
+
+{% INCLUDE 'overall_footer.html' %}
